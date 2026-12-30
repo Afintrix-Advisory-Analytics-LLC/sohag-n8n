@@ -75,6 +75,7 @@ const state = reactive({
 	isTyping: false,
 });
 
+const isPasswordShown = ref(false);
 const inputRef = ref<HTMLTextAreaElement | null>(null);
 
 function getInputValidationError(): ReturnType<IValidator['validate']> {
@@ -241,7 +242,7 @@ defineExpose({ inputRef });
 				:id="name"
 				ref="inputRef"
 				:name="name"
-				:type="type as InputTypePropType"
+				:type="(isPasswordShown ? 'text' : type) as InputTypePropType"
 				:placeholder="placeholder"
 				:model-value="modelValue as InputModelValuePropType"
 				:maxlength="maxlength"
@@ -252,7 +253,17 @@ defineExpose({ inputRef });
 				@update:model-value="onUpdateModelValue"
 				@blur="onBlur"
 				@focus="onFocus"
-			/>
+			>
+				<template v-if="type === 'password'" #suffix>
+					<button
+						type="button"
+						class="afx-a-toggle"
+						:aria-pressed="isPasswordShown"
+						:aria-label="isPasswordShown ? 'Hide password' : 'Show password'"
+						@click.stop="isPasswordShown = !isPasswordShown"
+					/>
+				</template>
+			</N8nInput>
 		</div>
 		<div v-if="showErrors" :class="$style.errors">
 			<span v-text="validationError?.message" />

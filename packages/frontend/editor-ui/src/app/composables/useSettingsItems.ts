@@ -14,6 +14,7 @@ import { MIGRATION_REPORT_TARGET_VERSION } from '@n8n/api-types';
 import { usePromotionsEnabled } from '@/features/shared/promotions/usePromotionsEnabled';
 import { useBalanceBadgeVariant } from '@/experiments/gatewayCreditsTopUpNudges/composables/useBalanceBadgeVariant';
 import { GATEWAY_CREDITS_SETTINGS_ITEM_ID } from '../constants/navigation';
+import { isPageIncluded } from '@/afintrix/licensedPages';
 
 type ShellSettingsItem = IMenuSettingItem & { order: number };
 
@@ -284,7 +285,13 @@ export function useSettingsItems() {
 		);
 	});
 
-	const visibleSettingsItems = computed(() => settingsItems.value.filter((item) => item.available));
+	// A page that only offers a paid plan of the original is left out of the menu.
+	const isIncluded = (item: IMenuSettingItem) =>
+		isPageIncluded(router.resolve(item.route?.to ?? '/').path, settingsStore.isEnterpriseFeatureEnabled);
+
+	const visibleSettingsItems = computed(() =>
+		settingsItems.value.filter((item) => item.available && isIncluded(item)),
+	);
 
 	/** Visible items grouped under their headings. Empty groups are left out. */
 	const settingsSections = computed<SettingsSectionGroup[]>(() => {

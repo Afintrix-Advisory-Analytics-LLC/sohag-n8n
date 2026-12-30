@@ -1,6 +1,7 @@
 <script setup lang="ts">
+import { formatDay } from '@n8n/composables/easternDate';
 import type { DateValue } from '@internationalized/date';
-import { getLocalTimeZone, parseDate } from '@internationalized/date';
+import { parseDate } from '@internationalized/date';
 import { N8nAlert, N8nButton, N8nIcon, N8nText } from '@n8n/design-system';
 import { useI18n } from '@n8n/i18n';
 import { computed, ref } from 'vue';
@@ -33,12 +34,7 @@ const alertInfo = computed(() => {
 
 const formattedDate = computed(() => {
 	if (!alertInfo.value) return '';
-	const d = alertInfo.value.earliestCalendarDate.toDate(getLocalTimeZone());
-	return new Intl.DateTimeFormat(undefined, {
-		day: 'numeric',
-		month: 'short',
-		year: 'numeric',
-	}).format(d);
+	return formatDay(alertInfo.value.earliestCalendarDate.toString());
 });
 
 function dismiss() {

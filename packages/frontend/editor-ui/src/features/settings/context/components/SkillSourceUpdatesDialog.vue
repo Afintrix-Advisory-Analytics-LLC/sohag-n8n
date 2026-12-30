@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { formatDateTime } from '@n8n/composables/easternDate';
 import type {
 	DiscoveredSkill,
 	SkillPendingUpdate,
@@ -125,7 +126,7 @@ const commitDate = computed(() => {
 	const date = new Date(commit.value.date);
 	return Number.isNaN(date.getTime())
 		? ''
-		: date.toLocaleString(i18n.locale, { dateStyle: 'medium', timeStyle: 'short' });
+		: formatDateTime(date);
 });
 const commitTitle = computed(
 	() => commit.value?.message?.split('\n')[0] || commit.value?.revision.slice(0, 12),

@@ -112,6 +112,11 @@ const copyDebugInfoToClipboard = async () => {
 					</template>
 				</N8nItem>
 
+				<N8nItem
+					title="Modified Version"
+					description="Changed by Afintrix Advisory Analytics for its own staff. Based on n8n, copyright n8n GmbH."
+				/>
+
 				<N8nItem :title="i18n.baseText('about.sourceCode')" :description="SOURCE_CODE_HOST">
 					<template #actions>
 						<N8nButton variant="outline" size="medium" :href="SOURCE_CODE_URL" target="_blank">

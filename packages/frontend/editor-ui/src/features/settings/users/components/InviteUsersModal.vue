@@ -15,8 +15,6 @@ import { useRolesStore } from '@n8n/stores/roles.store';
 import { createFormEventBus } from '@n8n/design-system';
 import { useClipboard } from '@n8n/composables/useClipboard';
 import { useI18n } from '@n8n/i18n';
-import { usePageRedirectionHelper } from '@/app/composables/usePageRedirectionHelper';
-import { I18nT } from 'vue-i18n';
 
 import {
 	N8nButton,
@@ -25,8 +23,6 @@ import {
 	N8nDialogFooter,
 	N8nFormInputs,
 	N8nIconButton,
-	N8nLink,
-	N8nNotice,
 	N8nTooltip,
 	N8nUsersList,
 } from '@n8n/design-system';
@@ -49,7 +45,6 @@ const rolesStore = useRolesStore();
 const clipboard = useClipboard();
 const { showMessage, showError } = useToast();
 const i18n = useI18n();
-const { goToUpgrade } = usePageRedirectionHelper();
 
 const formBus = createFormEventBus();
 const uiStore = useUIStore();
@@ -274,10 +269,6 @@ async function onCopyInviteLink(user: IInviteResponse['user']) {
 	}
 }
 
-function goToUpgradeAdvancedPermissions() {
-	void goToUpgrade('advanced-permissions', 'upgrade-advanced-permissions');
-}
-
 function getEmail(email: string): string {
 	let parsed = email.trim();
 	if (NAME_EMAIL_FORMAT_REGEX.test(parsed)) {
@@ -359,15 +350,6 @@ onMounted(() => {
 	>
 		<N8nDialogBody>
 			<div :data-test-id="`${INVITE_USER_MODAL_KEY}-modal`">
-				<N8nNotice v-if="!isAdvancedPermissionsEnabled">
-					<I18nT keypath="settings.users.advancedPermissions.warning" scope="global">
-						<template #link>
-							<N8nLink size="small" @click="goToUpgradeAdvancedPermissions">
-								{{ i18n.baseText('generic.upgrade') }}
-							</N8nLink>
-						</template>
-					</I18nT>
-				</N8nNotice>
 				<div v-if="showInviteUrls">
 					<N8nUsersList :users="invitedUsers">
 						<template #actions="{ user }">

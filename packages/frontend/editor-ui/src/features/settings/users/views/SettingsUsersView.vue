@@ -30,7 +30,6 @@ import { usePrefetchModals } from '@/app/composables/usePrefetchModals';
 import { usePageRedirectionHelper } from '@/app/composables/usePageRedirectionHelper';
 import SettingsUsersTable from '../components/SettingsUsersTable.vue';
 import ServiceAccountsTab from '@/features/settings/users/components/ServiceAccountsTab.vue';
-import { I18nT } from 'vue-i18n';
 import { useUserRoleProvisioningStore } from '@/features/settings/sso/provisioning/composables/userRoleProvisioning.store';
 import {
 	N8nAlert,
@@ -38,8 +37,6 @@ import {
 	N8nButton,
 	N8nIcon,
 	N8nInput,
-	N8nLink,
-	N8nNotice,
 	N8nPreviewBadge,
 	N8nTabs,
 	N8nText,
@@ -366,9 +363,6 @@ async function onDisallowSSOManualLogin(userId: string) {
 function goToUpgrade() {
 	void pageRedirectionHelper.goToUpgrade('settings-users', 'upgrade-users');
 }
-function goToUpgradeAdvancedPermissions() {
-	void pageRedirectionHelper.goToUpgrade('settings-users', 'upgrade-advanced-permissions');
-}
 
 const updatingRoleUserId = ref<string | null>(null);
 
@@ -538,19 +532,6 @@ const onSearch = (value: string) => {
 					@click:button="goToUpgrade"
 				/>
 			</div>
-			<N8nNotice v-if="!isAdvancedPermissionsEnabled">
-				<I18nT keypath="settings.users.advancedPermissions.warning" scope="global">
-					<template #link>
-						<N8nLink
-							data-test-id="upgrade-permissions-link"
-							size="small"
-							@click="goToUpgradeAdvancedPermissions"
-						>
-							{{ i18n.baseText('generic.upgrade') }}
-						</N8nLink>
-					</template>
-				</I18nT>
-			</N8nNotice>
 			<div v-if="isExpressionMappingEnabled" :class="$style.container">
 				<N8nAlert
 					type="info"

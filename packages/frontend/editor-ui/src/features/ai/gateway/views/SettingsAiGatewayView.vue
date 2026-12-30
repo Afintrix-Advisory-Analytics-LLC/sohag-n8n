@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { formatDateTime } from '@n8n/composables/easternDate';
 import { computed, onMounted, ref } from 'vue';
 import { N8nEmptyState, N8nButton, N8nText, N8nTooltip, N8nBadge } from '@n8n/design-system';
 import { N8nDataTableServer, N8nLoading } from '@n8n/design-system/legacy';
@@ -84,13 +85,7 @@ const tableHeaders = ref<Array<TableHeader<AiGatewayUsageEntry>>>([
 ]);
 
 function formatDate(timestamp: number): string {
-	return new Intl.DateTimeFormat(undefined, {
-		day: '2-digit',
-		month: 'short',
-		year: 'numeric',
-		hour: '2-digit',
-		minute: '2-digit',
-	}).format(new Date(timestamp));
+	return formatDateTime(timestamp);
 }
 
 function formatTokens(value?: number): string {

@@ -4,6 +4,7 @@
  * card emits the Assistant confirm body as the resume data, and the chat resumes
  * the suspended tool call with it.
  */
+import { formatTime } from '@n8n/composables/easternDate';
 import { INSTANCE_AI_THREAD_SOURCE_FALLBACK, type InstanceAiConfirmRequest } from '@n8n/api-types';
 import { useTelemetry } from '@n8n/composables/useTelemetry';
 import {
@@ -286,7 +287,7 @@ function settleTestListener(approved: boolean, executionId?: string, fromPush = 
 }
 
 function formatDeadline(iso: string): string {
-	return new Date(iso).toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
+	return formatTime(iso);
 }
 
 // The backend pushes these events for the armed workflow, so the card settles

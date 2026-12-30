@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import { formatDate } from '@n8n/composables/easternDate';
 import TimeAgo from '@/app/components/TimeAgo.vue';
 import AgentPersonalisationIcon from '@/features/agents/components/AgentPersonalisationIcon.vue';
 import { getAgent } from '@/features/agents/composables/useAgentApi';
@@ -43,7 +44,7 @@ const icon = computed(() => iconMap[props.type] ?? 'file');
 const rootStore = useRootStore();
 const createdDate = computed(() =>
 	props.completedAt
-		? new Date(props.completedAt).toLocaleDateString(i18n.locale, { day: 'numeric', month: 'long' })
+		? formatDate(props.completedAt)
 		: '',
 );
 const personalisation = ref<AgentPersonalisation>();

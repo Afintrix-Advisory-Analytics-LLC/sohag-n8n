@@ -20,9 +20,7 @@ import { useUsersStore } from '@n8n/stores/users.store';
 import { useVersionsStore } from '@n8n/stores/versions.store';
 import { ABOUT_MODAL_KEY, VERSIONS_MODAL_KEY, WHATS_NEW_MODAL_KEY } from '@/app/constants';
 import { VIEWS } from '@n8n/frontend-constants/views';
-import { EXTERNAL_LINKS } from '@/app/constants/externalLinks';
 import MainSidebarCloudConsoleCoachmark from '@/app/components/MainSidebarCloudConsoleCoachmark.vue';
-import { useBugReporting } from '@/app/composables/useBugReporting';
 import { useCloudConsoleCoachmark } from '@/app/composables/useCloudConsoleCoachmark';
 import { useKeybindings } from '@/app/composables/useKeybindings';
 import { usePageRedirectionHelper } from '@/app/composables/usePageRedirectionHelper';
@@ -39,7 +37,6 @@ const i18n = useI18n();
 const router = useRouter();
 const telemetry = useTelemetry();
 const pageRedirectionHelper = usePageRedirectionHelper();
-const { getReportingURL } = useBugReporting();
 const rootStore = useRootStore();
 const settingsStore = useSettingsStore();
 const uiStore = useUIStore();
@@ -116,50 +113,11 @@ const hasUnread = computed(
 
 const helpEntries = computed<HelpEntry[]>(() => [
 	{
-		id: 'quickstart',
-		testId: 'main-sidebar-help-quickstart',
-		label: i18n.baseText('mainSidebar.helpMenuItems.quickstart'),
-		icon: { type: 'icon', value: 'video' },
-		data: { href: EXTERNAL_LINKS.QUICKSTART_VIDEO },
-	},
-	{
-		id: 'docs',
-		testId: 'main-sidebar-help-docs',
-		label: i18n.baseText('mainSidebar.helpMenuItems.documentation'),
-		icon: { type: 'icon', value: 'book-open' },
-		data: { href: EXTERNAL_LINKS.DOCUMENTATION },
-	},
-	{
-		id: 'forum',
-		testId: 'main-sidebar-help-forum',
-		label: i18n.baseText('mainSidebar.helpMenuItems.forum'),
-		icon: { type: 'icon', value: 'book' },
-		data: { href: EXTERNAL_LINKS.FORUM },
-	},
-	{
-		id: 'examples',
-		testId: 'main-sidebar-help-examples',
-		label: i18n.baseText('mainSidebar.helpMenuItems.course'),
-		icon: { type: 'icon', value: 'graduation-cap' },
-		data: { href: EXTERNAL_LINKS.COURSES },
-	},
-	...(settingsStore.isCloudDeployment
-		? [
-				{
-					id: 'contact-support',
-					testId: 'main-sidebar-help-contact-support',
-					label: i18n.baseText('mainSidebar.helpMenuItems.contactSupport'),
-					icon: { type: 'icon', value: 'life-buoy' },
-					data: { href: EXTERNAL_LINKS.SUPPORT },
-				} satisfies HelpEntry,
-			]
-		: []),
-	{
-		id: 'report-bug',
-		testId: 'main-sidebar-help-report-bug',
-		label: i18n.baseText('mainSidebar.helpMenuItems.reportBug'),
-		icon: { type: 'icon', value: 'bug' },
-		data: { href: getReportingURL() },
+		id: 'contact-support',
+		testId: 'main-sidebar-help-contact-support',
+		label: i18n.baseText('mainSidebar.helpMenuItems.contactSupport'),
+		icon: { type: 'icon', value: 'life-buoy' },
+		data: { href: 'mailto:support@afintrix.com' },
 	},
 	{
 		id: 'about',
@@ -223,7 +181,7 @@ function onHelpSelect(id: string) {
 		return;
 	}
 	const href = helpEntries.value.find((entry) => entry.id === id)?.data?.href;
-	if (href) window.open(href, '_blank', 'noopener');
+	if (href) window.location.href = href;
 }
 
 function onSignOut() {

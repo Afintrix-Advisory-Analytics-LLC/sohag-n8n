@@ -340,7 +340,7 @@ defineExpose<N8nSelectExposed>({
 .container {
 	display: inline-flex;
 	width: 100%;
-	--input--color--background: light-dark(var(--color--neutral-white), var(--color--neutral-950));
+	--input--color--background: var(--ax-field);
 
 	.control[aria-invalid='true'] {
 		@include input-mixin.invalid-variables;

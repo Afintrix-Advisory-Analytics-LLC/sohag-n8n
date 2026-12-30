@@ -1,5 +1,6 @@
 <script lang="ts" setup>
 import BaseLayout from './BaseLayout.vue';
+import AfintrixFooter from '@/afintrix/AfintrixFooter.vue';
 import { VIEWS } from '@n8n/frontend-constants/views';
 import { isRouteLocationRaw } from '@/app/utils/typeGuards';
 import { onMounted, ref } from 'vue';
@@ -40,6 +41,9 @@ onMounted(() => {
 				<RouterView />
 			</div>
 		</div>
+		<template #footer>
+			<AfintrixFooter />
+		</template>
 	</BaseLayout>
 </template>
 

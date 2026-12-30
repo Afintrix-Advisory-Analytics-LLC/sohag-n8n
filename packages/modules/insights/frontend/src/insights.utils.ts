@@ -3,7 +3,7 @@ import { getLocalTimeZone, isToday, now, toCalendarDateTime, today } from '@inte
 import type { InsightsDateRange, InsightsSummary, InsightsSummaryType } from '@n8n/api-types';
 import type { DateRange } from '@n8n/design-system';
 import { useI18n } from '@n8n/i18n';
-import dateformat from 'dateformat';
+import { formatDay } from '@n8n/composables/easternDate';
 
 import {
 	INSIGHTS_DEVIATION_UNIT_MAPPING,
@@ -11,9 +11,6 @@ import {
 	INSIGHTS_UNIT_MAPPING,
 } from './insights.constants';
 import type { InsightsSummaryDisplay } from './insights.types';
-
-const DATE_FORMAT_DAY_MONTH_YEAR = 'd mmm, yyyy';
-const DATE_FORMAT_DAY_MONTH = 'd mmm';
 
 export const transformInsightsTimeSaved = (minutes: number): number =>
 	Math.round(minutes / (Math.abs(minutes) < 60 ? 1 : 60)); // we want to show saved time in minutes or hours
@@ -97,19 +94,9 @@ export const getTimeRangeLabels = () => {
 export const formatDateRange = (range: { start?: DateValue; end?: DateValue }): string => {
 	const { start, end } = range;
 	if (!start) return '';
+	if (!end || start.compare(end) === 0) return formatDay(start.toString());
 
-	const startDate = start.toDate(getLocalTimeZone());
-	const endDate = end?.toDate(getLocalTimeZone());
-
-	if (!end || start.compare(end) === 0) {
-		return dateformat(startDate, DATE_FORMAT_DAY_MONTH_YEAR);
-	}
-
-	if (start.year === end.year) {
-		return `${dateformat(startDate, DATE_FORMAT_DAY_MONTH)} - ${dateformat(endDate, DATE_FORMAT_DAY_MONTH_YEAR)}`;
-	}
-
-	return `${dateformat(startDate, DATE_FORMAT_DAY_MONTH_YEAR)} - ${dateformat(endDate, DATE_FORMAT_DAY_MONTH_YEAR)}`;
+	return `${formatDay(start.toString())} - ${formatDay(end.toString())}`;
 };
 
 /**

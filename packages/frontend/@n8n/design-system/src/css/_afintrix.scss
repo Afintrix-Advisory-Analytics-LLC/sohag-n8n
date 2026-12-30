@@ -1,0 +1,321 @@
+/**
+ * The Afintrix design: colors, fonts and shapes for light and dark.
+ * It is applied after the original tokens and only gives them new values.
+ */
+@use 'sass:color';
+@use 'sass:map';
+@use 'afintrix-tokens' as tokens;
+
+@mixin light {
+	@include tokens.light;
+	--ax-icon-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23FFFFFF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 6.2l2.3 2.3 4.7-5'/%3E%3C/svg%3E");
+	--ax-icon-check-gold: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23D5AA55' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 6.2l2.3 2.3 4.7-5'/%3E%3C/svg%3E");
+	--ax-icon-lock: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2370788F' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='11' width='16' height='10' rx='2'/%3E%3Cpath d='M8 11V7a4 4 0 0 1 8 0v4'/%3E%3C/svg%3E");
+
+	--color--neutral-50: #{map.get(tokens.$light, 'ax-surface-2')};
+	--color--neutral-100: #{map.get(tokens.$light, 'ax-canvas')};
+	--color--neutral-125: #{map.get(tokens.$light, 'ax-canvas')};
+	--color--neutral-150: #{map.get(tokens.$light, 'ax-line-soft')};
+	--color--neutral-200: #{map.get(tokens.$light, 'ax-line')};
+	--color--neutral-250: #{color.mix(map.get(tokens.$light, 'ax-ink'), map.get(tokens.$light, 'ax-field-line'), 5%)};
+	--color--neutral-300: #{map.get(tokens.$light, 'ax-line-strong')};
+	--color--neutral-400: #{map.get(tokens.$light, 'ax-faint')};
+	--color--neutral-500: #{color.mix(map.get(tokens.$light, 'ax-ink'), map.get(tokens.$light, 'ax-field-line'), 45%)};
+	--color--neutral-600: #{map.get(tokens.$light, 'ax-muted')};
+	--color--neutral-700: #{map.get(tokens.$light, 'ax-text')};
+	--color--neutral-750: #{color.mix(map.get(tokens.$light, 'ax-ink'), map.get(tokens.$light, 'ax-text'), 35%)};
+	--color--neutral-800: #{color.mix(map.get(tokens.$light, 'ax-ink'), map.get(tokens.$light, 'ax-text'), 60%)};
+	--color--neutral-850: #{color.mix(map.get(tokens.$light, 'ax-ink'), map.get(tokens.$light, 'ax-text'), 80%)};
+	--color--neutral-900: #{map.get(tokens.$light, 'ax-ink')};
+	--color--neutral-950: #{map.get(tokens.$light, 'ax-ink')};
+	--color--neutral-white: #{map.get(tokens.$light, 'ax-on-fill')};
+
+	--color--pink-50: #{color.mix(map.get(tokens.$light, 'ax-on-fill'), map.get(tokens.$light, 'ax-info-tint'), 50%)};
+	--color--pink-100: #{map.get(tokens.$light, 'ax-info-tint')};
+	--color--pink-150: #{color.mix(map.get(tokens.$light, 'ax-on-fill'), map.get(tokens.$light, 'ax-viz-4'), 70%)};
+	--color--pink-200: #{color.mix(map.get(tokens.$light, 'ax-info-tint'), map.get(tokens.$light, 'ax-viz-4'), 65%)};
+	--color--pink-250: #{color.mix(map.get(tokens.$light, 'ax-on-fill'), map.get(tokens.$light, 'ax-viz-4'), 40%)};
+	--color--pink-300: #{color.mix(map.get(tokens.$light, 'ax-on-fill'), map.get(tokens.$light, 'ax-viz-4'), 20%)};
+	--color--pink-400: #{color.mix(map.get(tokens.$light, 'ax-blue'), map.get(tokens.$light, 'ax-viz-4'), 45%)};
+	--color--pink-500: #{map.get(tokens.$light, 'ax-blue')};
+	--color--pink-600: #{color.mix(map.get(tokens.$light, 'ax-blue'), #000000, 85%)};
+	--color--pink-700: #{map.get(tokens.$light, 'ax-navy')};
+	--color--pink-800: #{map.get(tokens.$light, 'ax-ink')};
+	--color--pink-900: #{color.mix(map.get(tokens.$light, 'ax-ink'), #000000, 80%)};
+	--color--pink-950: #{color.mix(map.get(tokens.$light, 'ax-ink'), #000000, 60%)};
+
+	--color--orange-50: #{color.mix(map.get(tokens.$light, 'ax-on-fill'), map.get(tokens.$light, 'ax-warn-tint'), 30%)};
+	--color--orange-100: #{color.mix(map.get(tokens.$light, 'ax-warn-tint'), map.get(tokens.$light, 'ax-viz-5'), 95%)};
+	--color--orange-150: #{color.mix(map.get(tokens.$light, 'ax-gold'), map.get(tokens.$light, 'ax-warn-tint'), 20%)};
+	--color--orange-200: #{color.mix(map.get(tokens.$light, 'ax-gold'), map.get(tokens.$light, 'ax-warn-tint'), 35%)};
+	--color--orange-250: #{color.mix(map.get(tokens.$light, 'ax-gold'), map.get(tokens.$light, 'ax-warn-tint'), 50%)};
+	--color--orange-300: #{color.mix(map.get(tokens.$light, 'ax-gold'), map.get(tokens.$light, 'ax-warn-tint'), 75%)};
+	--color--orange-400: #{color.mix(map.get(tokens.$light, 'ax-gold'), map.get(tokens.$light, 'ax-on-fill'), 90%)};
+	--color--orange-500: #{map.get(tokens.$light, 'ax-gold')};
+	--color--orange-600: #{color.mix(map.get(tokens.$light, 'ax-gold'), map.get(tokens.$light, 'ax-gold-hover'), 50%)};
+	--color--orange-700: #{map.get(tokens.$light, 'ax-gold-hover')};
+	--color--orange-800: #{map.get(tokens.$light, 'ax-gold-ink')};
+	--color--orange-900: #{color.mix(map.get(tokens.$light, 'ax-gold-ink'), #000000, 75%)};
+	--color--orange-950: #{color.mix(map.get(tokens.$light, 'ax-gold-ink'), #000000, 45%)};
+
+	--color--purple-50: #{color.mix(map.get(tokens.$light, 'ax-on-fill'), map.get(tokens.$light, 'ax-info-tint'), 30%)};
+	--color--purple-100: #{color.mix(map.get(tokens.$light, 'ax-info-tint'), map.get(tokens.$light, 'ax-viz-4'), 90%)};
+	--color--purple-150: #{color.mix(map.get(tokens.$light, 'ax-on-fill'), map.get(tokens.$light, 'ax-viz-4'), 70%)};
+	--color--purple-200: #{color.mix(map.get(tokens.$light, 'ax-info-tint'), map.get(tokens.$light, 'ax-viz-4'), 65%)};
+	--color--purple-250: #{color.mix(map.get(tokens.$light, 'ax-on-fill'), map.get(tokens.$light, 'ax-viz-4'), 40%)};
+	--color--purple-300: #{color.mix(map.get(tokens.$light, 'ax-on-fill'), map.get(tokens.$light, 'ax-viz-4'), 20%)};
+	--color--purple-400: #{color.mix(map.get(tokens.$light, 'ax-blue'), map.get(tokens.$light, 'ax-viz-4'), 25%)};
+	--color--purple-500: #{color.mix(map.get(tokens.$light, 'ax-blue'), map.get(tokens.$light, 'ax-on-fill'), 80%)};
+	--color--purple-600: #{color.mix(map.get(tokens.$light, 'ax-blue'), map.get(tokens.$light, 'ax-viz-4'), 85%)};
+	--color--purple-700: #{map.get(tokens.$light, 'ax-blue')};
+	--color--purple-800: #{color.mix(map.get(tokens.$light, 'ax-blue'), #000000, 85%)};
+	--color--purple-900: #{map.get(tokens.$light, 'ax-navy')};
+	--color--purple-950: #{map.get(tokens.$light, 'ax-ink')};
+
+	--color--green-50: #{map.get(tokens.$light, 'ax-ok-tint')};
+	--color--green-100: #{color.mix(map.get(tokens.$light, 'ax-on-fill'), map.get(tokens.$light, 'ax-ok'), 85%)};
+	--color--green-600: #{map.get(tokens.$light, 'ax-ok')};
+	--color--green-700: #{color.mix(map.get(tokens.$light, 'ax-ok'), #000000, 80%)};
+	--color--green-800: #{color.mix(map.get(tokens.$light, 'ax-ok'), #000000, 70%)};
+
+	--color--red-50: #{map.get(tokens.$light, 'ax-bad-tint')};
+	--color--red-100: #{color.mix(map.get(tokens.$light, 'ax-bad'), map.get(tokens.$light, 'ax-bad-tint'), 10%)};
+	--color--red-500: #{color.mix(map.get(tokens.$light, 'ax-warn-tint'), map.get(tokens.$light, 'ax-bad'), 10%)};
+	--color--red-600: #{map.get(tokens.$light, 'ax-bad')};
+	--color--red-700: #{color.mix(map.get(tokens.$light, 'ax-bad'), #000000, 85%)};
+	--color--red-800: #{color.mix(map.get(tokens.$light, 'ax-bad'), #000000, 70%)};
+
+	--color--gold-50: #{map.get(tokens.$light, 'ax-warn-tint')};
+	--color--gold-100: #{color.mix(map.get(tokens.$light, 'ax-gold'), map.get(tokens.$light, 'ax-warn-tint'), 15%)};
+	--color--gold-500: #{color.mix(map.get(tokens.$light, 'ax-gold'), map.get(tokens.$light, 'ax-warn'), 25%)};
+	--color--gold-600: #{map.get(tokens.$light, 'ax-warn')};
+	--color--gold-700: #{color.mix(map.get(tokens.$light, 'ax-warn'), #000000, 80%)};
+
+	--color--yellow-50: #{color.mix(map.get(tokens.$light, 'ax-on-fill'), map.get(tokens.$light, 'ax-warn-tint'), 50%)};
+	--color--yellow-100: #{map.get(tokens.$light, 'ax-warn-tint')};
+	--color--yellow-150: #{color.mix(map.get(tokens.$light, 'ax-gold'), map.get(tokens.$light, 'ax-warn-tint'), 15%)};
+	--color--yellow-200: #{color.mix(map.get(tokens.$light, 'ax-gold'), map.get(tokens.$light, 'ax-warn-tint'), 35%)};
+	--color--yellow-800: #{map.get(tokens.$light, 'ax-gold-ink')};
+	--color--yellow-900: #{color.mix(map.get(tokens.$light, 'ax-gold-ink'), #000000, 75%)};
+
+	--font-family: var(--ax-font-body);
+	--font-weight--regular: 400;
+	--radius--xs: 0.5rem;
+	--radius--sm: 0.5rem;
+	--radius--md: 0.5rem;
+	--radius--lg: 0.5rem;
+	--radius--xl: 0.625rem;
+	--radius--2xl: 0.625rem;
+	--radius: 0.5rem;
+
+	@include shared;
+	--color--primary: var(--ax-blue);
+	--color--primary--shade-1: var(--ax-navy);
+	--color--primary--tint-1: #{color.mix(map.get(tokens.$light, 'ax-blue'), map.get(tokens.$light, 'ax-viz-4'), 45%)};
+	--color--primary--tint-2: #{color.mix(map.get(tokens.$light, 'ax-on-fill'), map.get(tokens.$light, 'ax-viz-4'), 20%)};
+	--color--primary--tint-3: var(--ax-info-tint);
+	--background--subtle: var(--ax-canvas);
+	--focus--border-color: var(--ax-focus);
+	--focus--outline-color: var(--ax-focus-ring);
+	--canvas--dot--color: #{color.mix(map.get(tokens.$light, 'ax-line-strong'), map.get(tokens.$light, 'ax-faint'), 90%)};
+}
+
+@mixin dark {
+	@include tokens.dark;
+
+	--color--neutral-50: #{map.get(tokens.$dark, 'ax-ink')};
+	--color--neutral-100: #{color.mix(map.get(tokens.$dark, 'ax-ink'), map.get(tokens.$light, 'ax-field-line'), 55%)};
+	--color--neutral-125: #{color.mix(map.get(tokens.$dark, 'ax-ink'), map.get(tokens.$light, 'ax-line'), 10%)};
+	--color--neutral-150: #{color.mix(map.get(tokens.$light, 'ax-viz-6'), map.get(tokens.$light, 'ax-field-line'), 10%)};
+	--color--neutral-200: #{map.get(tokens.$dark, 'ax-text')};
+	--color--neutral-250: #{color.mix(map.get(tokens.$dark, 'ax-viz-6'), map.get(tokens.$dark, 'ax-text'), 25%)};
+	--color--neutral-300: #{color.mix(map.get(tokens.$dark, 'ax-info-tint'), map.get(tokens.$dark, 'ax-text'), 15%)};
+	--color--neutral-400: #{map.get(tokens.$dark, 'ax-viz-6')};
+	--color--neutral-500: #{map.get(tokens.$dark, 'ax-faint')};
+	--color--neutral-600: #{color.mix(map.get(tokens.$dark, 'ax-faint'), map.get(tokens.$dark, 'ax-line-strong'), 55%)};
+	--color--neutral-700: #{color.mix(map.get(tokens.$dark, 'ax-viz-4'), map.get(tokens.$dark, 'ax-line-strong'), 5%)};
+	--color--neutral-750: #{color.mix(map.get(tokens.$dark, 'ax-info-tint'), map.get(tokens.$dark, 'ax-line-strong'), 15%)};
+	--color--neutral-800: #{map.get(tokens.$dark, 'ax-field-line')};
+	--color--neutral-850: #{map.get(tokens.$dark, 'ax-field')};
+	--color--neutral-900: #{map.get(tokens.$dark, 'ax-surface')};
+	--color--neutral-950: #{map.get(tokens.$dark, 'ax-canvas')};
+	--color--neutral-white: #{map.get(tokens.$dark, 'ax-ink')};
+
+	--color--pink-50: #{map.get(tokens.$light, 'ax-info-tint')};
+	--color--pink-100: #{color.mix(map.get(tokens.$dark, 'ax-viz-3'), map.get(tokens.$dark, 'ax-ink'), 30%)};
+	--color--pink-400: #{color.mix(map.get(tokens.$dark, 'ax-viz-3'), map.get(tokens.$light, 'ax-line-strong'), 85%)};
+	--color--pink-500: #{map.get(tokens.$dark, 'ax-viz-3')};
+	--color--pink-600: #{color.mix(map.get(tokens.$dark, 'ax-viz-3'), map.get(tokens.$dark, 'ax-viz-1'), 65%)};
+	--color--pink-700: #{color.mix(map.get(tokens.$dark, 'ax-viz-3'), map.get(tokens.$dark, 'ax-viz-1'), 45%)};
+	--color--pink-800: #{color.mix(map.get(tokens.$dark, 'ax-viz-1'), map.get(tokens.$light, 'ax-text'), 45%)};
+	--color--pink-900: #{map.get(tokens.$dark, 'ax-info-tint')};
+	--color--pink-950: #{color.mix(map.get(tokens.$dark, 'ax-info-tint'), map.get(tokens.$dark, 'ax-surface'), 35%)};
+
+	--color--orange-50: #{color.mix(map.get(tokens.$dark, 'ax-on-fill'), map.get(tokens.$light, 'ax-warn-tint'), 30%)};
+	--color--orange-100: #{color.mix(map.get(tokens.$dark, 'ax-viz-2'), map.get(tokens.$light, 'ax-warn-tint'), 10%)};
+	--color--orange-150: #{color.mix(map.get(tokens.$dark, 'ax-viz-5'), map.get(tokens.$light, 'ax-warn-tint'), 20%)};
+	--color--orange-200: #{color.mix(map.get(tokens.$dark, 'ax-gold-ink'), map.get(tokens.$light, 'ax-warn-tint'), 65%)};
+	--color--orange-250: #{color.mix(map.get(tokens.$dark, 'ax-gold-ink'), map.get(tokens.$dark, 'ax-ink'), 90%)};
+	--color--orange-300: #{map.get(tokens.$dark, 'ax-viz-2')};
+	--color--orange-400: #{color.mix(map.get(tokens.$dark, 'ax-viz-2'), map.get(tokens.$light, 'ax-viz-2'), 45%)};
+	--color--orange-500: #{map.get(tokens.$light, 'ax-viz-2')};
+	--color--orange-600: #{color.mix(map.get(tokens.$light, 'ax-viz-5'), map.get(tokens.$light, 'ax-viz-2'), 50%)};
+	--color--orange-700: #{map.get(tokens.$light, 'ax-gold-hover')};
+	--color--orange-800: #{map.get(tokens.$light, 'ax-gold-ink')};
+	--color--orange-900: #{color.mix(map.get(tokens.$light, 'ax-gold-ink'), #000000, 75%)};
+	--color--orange-950: #{color.mix(map.get(tokens.$light, 'ax-gold-ink'), #000000, 45%)};
+
+	--color--purple-50: #{color.mix(map.get(tokens.$dark, 'ax-on-fill'), map.get(tokens.$light, 'ax-info-tint'), 30%)};
+	--color--purple-100: #{color.mix(map.get(tokens.$dark, 'ax-viz-3'), map.get(tokens.$light, 'ax-info-tint'), 10%)};
+	--color--purple-150: #{color.mix(map.get(tokens.$dark, 'ax-viz-3'), map.get(tokens.$dark, 'ax-ink'), 30%)};
+	--color--purple-200: #{color.mix(map.get(tokens.$dark, 'ax-viz-3'), map.get(tokens.$dark, 'ax-ink'), 50%)};
+	--color--purple-250: #{color.mix(map.get(tokens.$dark, 'ax-viz-3'), map.get(tokens.$light, 'ax-field-line'), 65%)};
+	--color--purple-300: #{color.mix(map.get(tokens.$dark, 'ax-viz-3'), map.get(tokens.$dark, 'ax-viz-2'), 95%)};
+	--color--purple-400: #{color.mix(map.get(tokens.$dark, 'ax-viz-3'), map.get(tokens.$dark, 'ax-viz-2'), 95%)};
+	--color--purple-500: #{map.get(tokens.$dark, 'ax-viz-3')};
+	--color--purple-600: #{map.get(tokens.$dark, 'ax-viz-3')};
+	--color--purple-700: #{color.mix(map.get(tokens.$dark, 'ax-viz-3'), map.get(tokens.$dark, 'ax-viz-2'), 95%)};
+	--color--purple-800: #{color.mix(map.get(tokens.$dark, 'ax-viz-4'), map.get(tokens.$dark, 'ax-viz-1'), 75%)};
+	--color--purple-900: #{color.mix(map.get(tokens.$dark, 'ax-viz-4'), map.get(tokens.$light, 'ax-viz-3'), 45%)};
+	--color--purple-950: #{map.get(tokens.$dark, 'ax-info-tint')};
+
+	--color--green-300: #{map.get(tokens.$dark, 'ax-ok')};
+	--color--green-400: #{map.get(tokens.$dark, 'ax-ok')};
+	--color--green-500: #{map.get(tokens.$dark, 'ax-ok')};
+	--color--green-600: #{map.get(tokens.$dark, 'ax-ok')};
+	--color--green-700: #{color.mix(map.get(tokens.$dark, 'ax-viz-3'), map.get(tokens.$light, 'ax-ok'), 20%)};
+	--color--green-800: #{color.mix(map.get(tokens.$light, 'ax-ok'), map.get(tokens.$light, 'ax-text'), 60%)};
+	--color--green-900: #{color.mix(map.get(tokens.$dark, 'ax-ok'), #000000, 35%)};
+	--color--green-950: #{map.get(tokens.$dark, 'ax-ok-tint')};
+
+	--color--red-400: #{map.get(tokens.$dark, 'ax-bad')};
+	--color--red-500: #{map.get(tokens.$dark, 'ax-bad')};
+	--color--red-600: #{color.mix(map.get(tokens.$dark, 'ax-bad'), map.get(tokens.$light, 'ax-bad'), 60%)};
+	--color--red-800: #{color.mix(map.get(tokens.$dark, 'ax-canvas'), map.get(tokens.$light, 'ax-bad'), 45%)};
+	--color--red-900: #{color.mix(map.get(tokens.$dark, 'ax-bad-tint'), map.get(tokens.$light, 'ax-bad'), 85%)};
+	--color--red-950: #{map.get(tokens.$dark, 'ax-bad-tint')};
+
+	--color--gold-400: #{map.get(tokens.$dark, 'ax-viz-5')};
+	--color--gold-500: #{map.get(tokens.$dark, 'ax-viz-5')};
+	--color--gold-600: #{map.get(tokens.$dark, 'ax-viz-5')};
+
+	--color--yellow-800: #{color.mix(map.get(tokens.$dark, 'ax-viz-5'), #000000, 40%)};
+	--color--yellow-900: #{color.mix(map.get(tokens.$dark, 'ax-warn-tint'), map.get(tokens.$light, 'ax-gold-ink'), 95%)};
+	--color--yellow-950: #{map.get(tokens.$dark, 'ax-warn-tint')};
+
+	@include shared;
+	--color--primary: #{map.get(tokens.$dark, 'ax-viz-3')};
+	--color--primary--shade-1: #{color.mix(map.get(tokens.$dark, 'ax-viz-3'), map.get(tokens.$light, 'ax-line-strong'), 85%)};
+	--color--primary--tint-1: #{color.mix(map.get(tokens.$dark, 'ax-viz-3'), map.get(tokens.$dark, 'ax-viz-1'), 65%)};
+	--color--primary--tint-2: #{color.mix(map.get(tokens.$dark, 'ax-viz-4'), map.get(tokens.$dark, 'ax-viz-1'), 75%)};
+	--color--primary--tint-3: var(--ax-active-tint);
+	--focus--border-color: var(--ax-focus);
+	--focus--outline-color: var(--ax-focus-ring);
+}
+
+@mixin shared {
+	--text-color: var(--ax-text);
+	--color--text--shade-1: var(--ax-text);
+	--easing--ease-out: var(--ax-ease);
+	--easing--ease-in-out: var(--ax-ease);
+
+	--callout--border-color--info: var(--ax-info);
+	--callout--color--background--info: var(--ax-info-tint);
+	--callout--color--text--info: var(--ax-text);
+	--callout--icon-color--info: var(--ax-info);
+	--callout--border-color--success: var(--ax-ok);
+	--callout--color--background--success: var(--ax-ok-tint);
+	--callout--color--text--success: var(--ax-text);
+	--callout--icon-color--success: var(--ax-ok);
+	--callout--border-color--warning: var(--ax-warn);
+	--callout--color--background--warning: var(--ax-warn-tint);
+	--callout--color--text--warning: var(--ax-text);
+	--callout--icon-color--warning: var(--ax-warn);
+	--callout--border-color--danger: var(--ax-bad);
+	--callout--color--background--danger: var(--ax-bad-tint);
+	--callout--color--text--danger: var(--ax-text);
+	--callout--icon-color--danger: var(--ax-bad);
+	--callout--border-color--secondary: var(--ax-info);
+	--callout--color--background--secondary: var(--ax-info-tint);
+	--callout--color--text--secondary: var(--ax-text);
+	--callout--icon-color--secondary: var(--ax-info);
+
+	--background--brand: var(--ax-fill);
+	--background--brand--hover: #{color.mix(map.get(tokens.$light, 'ax-blue'), map.get(tokens.$light, 'ax-navy'), 50%)};
+	--background--brand--active: #{map.get(tokens.$light, 'ax-navy')};
+	--background--brand--focus: var(--ax-fill);
+
+	/* stylelint-disable @n8n/css-var-naming */
+	--border-color: var(--border-color-base, var(--ax-line));
+	/* stylelint-enable @n8n/css-var-naming */
+	--border-color--subtle: var(--ax-line-soft);
+	--border-color--strong: var(--ax-line-strong);
+	--border: var(--border-width, 1px) var(--border-style, solid) var(--border-color);
+	--shadow--card-hover: var(--ax-shadow);
+	--menu--color--background--active: var(--ax-active-tint);
+
+	--button--border-color--primary: var(--ax-fill);
+	--button--color--background--primary: var(--ax-fill);
+	--button--border-color--primary--hover-active: #{color.mix(map.get(tokens.$light, 'ax-blue'), map.get(tokens.$light, 'ax-navy'), 50%)};
+	--button--color--background--primary--hover-active-focus: #{color.mix(map.get(tokens.$light, 'ax-blue'), map.get(tokens.$light, 'ax-navy'), 50%)};
+	--button--outline-color--primary--focus: var(--ax-focus-ring);
+	--button--border-color--primary--disabled: #{color.mix(map.get(tokens.$light, 'ax-blue'), map.get(tokens.$light, 'ax-surface'), 40%)};
+	--button--color--background--primary--disabled: #{color.mix(map.get(tokens.$light, 'ax-blue'), map.get(tokens.$light, 'ax-surface'), 40%)};
+	--button--color--text--secondary: var(--ax-heading);
+	--button--color--text--secondary--hover-active-focus: var(--ax-heading);
+	--button--border-color--secondary--hover-active-focus: var(--ax-blue);
+	--button--color--text--highlight--hover-active-focus: var(--ax-heading);
+
+	--assistant--color--highlight-1: var(--color--primary);
+	--assistant--color--highlight-2: var(--color--primary);
+	--assistant--color--highlight-3: var(--color--primary);
+	--assistant--color--highlight-gradient: linear-gradient(
+		var(--color--primary),
+		var(--color--primary)
+	);
+	--assistant--color--highlight-gradient--reverse: var(--assistant--color--highlight-gradient);
+	--assistant--button--color--background--hover: linear-gradient(
+		var(--ax-active-tint),
+		var(--ax-active-tint)
+	);
+	--assistant--button--color--background--active: var(
+		--assistant--button--color--background--hover
+	);
+}
+
+:root,
+[data-theme='light'] {
+	@include light;
+}
+
+[data-theme='dark'] {
+	@include dark;
+}
+
+@media (prefers-color-scheme: dark) {
+	body:not([data-theme]) {
+		@include dark;
+	}
+}
+
+h1,
+h2,
+h3,
+h4 {
+	font-family: var(--ax-font-head);
+}
+
+/* Every heading has one weight and one color, also where a component sets its own. */
+:is(h1, h2, h3):not(.afx-a *, .n8n-chat *) {
+	font-weight: 600 !important;
+	color: var(--ax-heading) !important;
+}
+
+/* Nothing on a page leads to the original maker. */
+a[href*='//n8n.io'],
+a[href*='.n8n.io'],
+a[href*='n8n.cloud'],
+a[href*='youtube.com/'],
+a[href*='youtu.be/'] {
+	display: none !important;
+}

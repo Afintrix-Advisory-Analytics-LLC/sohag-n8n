@@ -4,6 +4,7 @@
  * the tried models. It spends credits with nobody there, so a check that runs has a cap. The line below
  * says when the next check runs and what the last one did.
  */
+import { formatDateTime } from '@n8n/composables/easternDate';
 import {
 	QUALITY_CHECK_MAX_SPEND_CAP_USD,
 	type QualityCheckCadence,
@@ -79,8 +80,7 @@ defineExpose({ resetCap });
 
 const controlsDisabled = computed(() => props.readOnly === true || props.disabledReason !== null);
 
-const formatDate = (iso: string) =>
-	new Date(iso).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+const formatDate = formatDateTime;
 
 /** The next check, then what the last check did. */
 const status = computed(() => {

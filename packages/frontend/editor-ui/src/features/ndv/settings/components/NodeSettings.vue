@@ -23,7 +23,7 @@ import {
 	watch,
 } from 'vue';
 
-import { BASE_NODE_SURVEY_URL, NodeVersionNewParameterKey } from '@/app/constants';
+import { NodeVersionNewParameterKey } from '@/app/constants';
 import { VIEWS } from '@n8n/frontend-constants/views';
 
 import NDVSubConnections from '@/features/ndv/panel/components/NDVSubConnections.vue';
@@ -447,13 +447,6 @@ const credentialOwnerName = computed(() => {
 		: undefined;
 
 	return credentialsStore.getCredentialOwnerName(credential);
-});
-
-const featureRequestUrl = computed(() => {
-	if (!nodeType.value || settingsStore.isCanvasOnly) {
-		return '';
-	}
-	return `${BASE_NODE_SURVEY_URL}${nodeType.value.name}`;
 });
 
 const hasOutputConnection = computed(() => {
@@ -931,19 +924,6 @@ const onTabSelect = (tab: NodeSettingsTab) => {
 	openPanel.value = tab;
 };
 
-const onFeatureRequestClick = () => {
-	window.open(featureRequestUrl.value, '_blank');
-	if (node.value) {
-		telemetry.track('User clicked ndv link', {
-			node_type: node.value.type,
-			workflow_id: workflowDocumentStore.value.workflowId,
-			push_ref: props.pushRef,
-			pane: NodeConnectionTypes.Main,
-			type: 'i-wish-this-node-would',
-		});
-	}
-};
-
 watch(node, () => {
 	setNodeValues();
 });
@@ -1247,16 +1227,6 @@ function handleSelectAction(params: INodeParameters) {
 					<span>({{ nodeVersionTag }})</span>
 				</div>
 			</div>
-			<div
-				v-if="featureRequestUrl && !isEmbeddedInCanvas"
-				data-test-id="node-feature-request"
-				:class="$style.featureRequest"
-			>
-				<a target="_blank" @click="onFeatureRequestClick">
-					<N8nIcon icon="lightbulb" />
-					{{ i18n.baseText('ndv.featureRequest') }}
-				</a>
-			</div>
 		</div>
 		<NDVSubConnections
 			v-if="node && !hideSubConnections"
@@ -1276,21 +1246,6 @@ function handleSelectAction(params: INodeParameters) {
 </template>
 
 <style lang="scss" module>
-.featureRequest {
-	margin-top: auto;
-	align-self: center;
-
-	a {
-		display: inline-flex;
-		align-items: center;
-		gap: var(--spacing--4xs);
-		margin-top: var(--spacing--xl);
-
-		font-size: var(--font-size--2xs);
-		font-weight: var(--font-weight--medium);
-		color: var(--color--text--tint-1);
-	}
-}
 
 .quickConnectBanner {
 	margin-top: var(--spacing--sm);

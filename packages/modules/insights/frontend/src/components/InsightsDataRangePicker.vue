@@ -7,11 +7,10 @@ import type {
 	N8nDateRangePickerProps,
 	N8nDateRangePickerRootEmits,
 } from '@n8n/design-system';
-import { N8nButton, N8nDateRangePicker, N8nIcon } from '@n8n/design-system';
+import { N8nButton, N8nDateRangePicker } from '@n8n/design-system';
 import { computed, ref, shallowRef, watch } from 'vue';
 
 import { formatDateRange, getAdjustedDateRange } from '../insights.utils';
-import InsightsUpgradeModal from './InsightsUpgradeModal.vue';
 
 type Props = Pick<N8nDateRangePickerProps, 'maxValue' | 'minValue'>;
 type Value = {
@@ -28,7 +27,6 @@ const props = defineProps<
 const emit = defineEmits<N8nDateRangePickerRootEmits>();
 const telemetry = useTelemetry();
 
-const upgradeModal = ref(false);
 
 const actionType = ref<'preset' | 'custom'>('custom');
 
@@ -127,14 +125,6 @@ function syncData(isOpen: boolean) {
 }
 const open = ref(false);
 
-function showUpgradeModal() {
-	// The picker popover stacks above dialogs. Close it before the upgrade dialog opens.
-	// A close applies the local range. Restore the parent range first so this close does not apply a custom selection.
-	syncWithParentValue();
-	open.value = false;
-	upgradeModal.value = true;
-}
-
 watch(open, (opened) => {
 	if (opened) {
 		actionType.value = 'custom';
@@ -174,19 +164,17 @@ function isActiveRange(presetValue: number) {
 		</template>
 		<template #presets>
 			<N8nButton
-				v-for="preset in presets"
+				v-for="preset in presets.filter(({ disabled }) => !disabled)"
 				:key="preset.value"
 				:class="$style.PresetButton"
 				:variant="isActiveRange(preset.value) ? 'solid' : 'outline'"
 				size="small"
-				@click="preset.disabled ? showUpgradeModal() : setPresetRange(preset.value)"
+				@click="setPresetRange(preset.value)"
 			>
 				{{ preset.label }}
-				<N8nIcon v-if="preset.disabled" icon="lock" :class="$style.LockIcon" />
 			</N8nButton>
 		</template>
 	</N8nDateRangePicker>
-	<InsightsUpgradeModal v-model="upgradeModal" />
 </template>
 
 <style module>
@@ -194,8 +182,5 @@ function isActiveRange(presetValue: number) {
 	--button--border-color: transparent;
 	text-align: left;
 	display: flex;
-}
-.LockIcon {
-	margin-left: auto;
 }
 </style>

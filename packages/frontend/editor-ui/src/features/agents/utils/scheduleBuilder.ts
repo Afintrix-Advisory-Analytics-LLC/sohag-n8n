@@ -1,3 +1,4 @@
+import { TIME_ZONE } from '@n8n/composables/easternDate';
 import { CronTime } from 'cron';
 import cronstrue from 'cronstrue';
 
@@ -201,9 +202,7 @@ export function formatScheduleInterval(
 
 /** Localized time-of-day, e.g. "9:00 AM". */
 export function formatTimeOfDay(hour: number, minute: number): string {
-	return new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit' }).format(
-		new Date(2024, 0, 1, hour, minute),
-	);
+	return `${hour % 12 || 12}:${String(minute).padStart(2, '0')}${hour < 12 ? 'am' : 'pm'}`;
 }
 
 /**
@@ -211,12 +210,13 @@ export function formatTimeOfDay(hour: number, minute: number): string {
  * the zone so the preview stays unambiguous when the schedule's timezone isn't
  * the one the reader's own clock is in.
  */
-export function formatScheduleDateTime(date: Date, timezone: string): string {
-	return new Intl.DateTimeFormat(undefined, {
+export function formatScheduleDateTime(date: Date, timezone: string = TIME_ZONE): string {
+	return new Intl.DateTimeFormat('en-US', {
 		timeZone: timezone,
 		weekday: 'short',
 		day: 'numeric',
-		month: 'short',
+		month: 'numeric',
+		year: '2-digit',
 		hour: 'numeric',
 		minute: '2-digit',
 		timeZoneName: 'short',

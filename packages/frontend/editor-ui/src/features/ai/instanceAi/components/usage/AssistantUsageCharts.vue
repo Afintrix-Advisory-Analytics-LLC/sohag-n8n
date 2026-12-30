@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { formatDay as formatCalendarDay } from '@n8n/composables/easternDate';
 import { computed } from 'vue';
 import type { ChartData, ChartOptions, TooltipItem } from 'chart.js';
 import { useCssVar } from '@vueuse/core';
@@ -54,12 +55,9 @@ const seriesColors = CREATED_SERIES.map(({ colorToken }) => useCssVar(colorToken
 // A chart with one series uses the first series color.
 const colorBar = seriesColors[0];
 
-const dayFormat = new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric' });
-
 /** `YYYY-MM-DD` in the time zone of the browser, as the backend buckets it. */
 function formatDay(isoDate: string): string {
-	const [year, month, day] = isoDate.split('-').map(Number);
-	return dayFormat.format(new Date(year, month - 1, day));
+	return formatCalendarDay(isoDate);
 }
 
 const labels = computed(() => props.days.map((day) => formatDay(day.date)));

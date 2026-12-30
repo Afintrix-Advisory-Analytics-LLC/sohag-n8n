@@ -144,6 +144,11 @@ onMounted(() => {
 }
 
 .sectionTitle {
+	font-size: 11px !important;
+	font-weight: 600 !important;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--ax-muted) !important;
 	padding: var(--spacing--4xs) var(--spacing--3xs);
 	margin-bottom: var(--spacing--5xs);
 }

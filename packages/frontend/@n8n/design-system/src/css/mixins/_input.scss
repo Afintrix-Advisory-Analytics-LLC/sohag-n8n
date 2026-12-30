@@ -43,8 +43,8 @@ $input-sizes: (
 	--input--padding: #{map.get($config, padding)};
 }
 
-@mixin theme-variables($border-color: var(--border-color)) {
-	--input--color--background: light-dark(var(--color--neutral-white), var(--color--neutral-950));
+@mixin theme-variables($border-color: var(--ax-field-line)) {
+	--input--color--background: var(--ax-field);
 	--input--color--background--disabled: var(--background--disabled);
 	--input--color--text: var(--color--text--shade-1);
 	--input--placeholder--color: var(--color--text--tint-1);

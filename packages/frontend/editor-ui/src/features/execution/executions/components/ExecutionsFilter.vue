@@ -39,7 +39,7 @@ export type ExecutionFilterProps = {
 	teleported?: boolean;
 };
 
-const DATE_TIME_MASK = 'YYYY-MM-DD HH:mm';
+const DATE_TIME_MASK = 'MM/DD/YY h:mma';
 
 const settingsStore = useSettingsStore();
 const rootStore = useRootStore();

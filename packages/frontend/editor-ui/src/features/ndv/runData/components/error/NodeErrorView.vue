@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import { formatDateTime } from '@n8n/composables/easternDate';
 import { computed, toRaw } from 'vue';
 import { useRouter } from 'vue-router';
 import { useI18n } from '@n8n/i18n';
@@ -428,7 +429,7 @@ function copyErrorDetails() {
 	}
 
 	if (error.timestamp) {
-		n8nDetails.time = new Date(error.timestamp).toLocaleString();
+		n8nDetails.time = formatDateTime(error.timestamp);
 	}
 
 	n8nDetails.n8nVersion = n8nVersion.value;
@@ -735,7 +736,7 @@ async function onInstanceAiHandoffClick() {
 								{{ i18n.baseText('nodeErrorView.time') }}
 							</p>
 							<p class="node-error-view__details-value">
-								<code>{{ new Date(error.timestamp).toLocaleString() }}</code>
+								<code>{{ formatDateTime(error.timestamp) }}</code>
 							</p>
 						</div>
 

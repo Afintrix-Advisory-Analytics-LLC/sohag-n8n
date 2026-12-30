@@ -11,8 +11,8 @@ export interface SettingsPageHeaderProps {
 	/** Optional 1-2 sentence description. */
 	description?: string;
 	/**
-	 * Whether to render the inline documentation link at the end of the header. On by default
-	 * so every settings page links to docs; set `:show-docs-link="false"` to remove it.
+	 * Whether to render the inline documentation link at the end of the header. Off by default,
+	 * because the documentation belongs to the original maker.
 	 */
 	showDocsLink?: boolean;
 	/** Documentation link target. When omitted (while the link is shown) a dev warning fires. */
@@ -32,7 +32,7 @@ defineOptions({ name: 'N8nSettingsPageHeader' });
 
 const props = withDefaults(defineProps<SettingsPageHeaderProps>(), {
 	description: undefined,
-	showDocsLink: true,
+	showDocsLink: false,
 	docsUrl: undefined,
 	docsLabel: undefined,
 	docsLeadingText: undefined,

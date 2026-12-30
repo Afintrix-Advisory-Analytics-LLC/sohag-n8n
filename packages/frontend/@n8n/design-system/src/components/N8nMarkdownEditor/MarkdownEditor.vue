@@ -538,7 +538,7 @@ defineExpose({
 	--input--radius: var(--radius--2xs);
 	--input--font-size: var(--font-size--sm);
 	--input--padding: var(--spacing--xs);
-	--input--color--background: light-dark(var(--color--neutral-white), var(--color--neutral-950));
+	--input--color--background: var(--ax-field);
 	--input--shadow: 0 0 0 0 transparent;
 	--input--shadow--hover: 0 0 0 0 transparent;
 	--input--shadow--focus: 0 0 0 0 transparent;

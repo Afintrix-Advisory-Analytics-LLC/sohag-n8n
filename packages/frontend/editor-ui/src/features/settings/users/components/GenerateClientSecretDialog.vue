@@ -38,7 +38,7 @@ const name = ref('');
 /** The value of the date-time input: a local date and time, or empty for no expiration. */
 const expiry = ref('');
 const submitting = ref(false);
-const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+const timeZone = 'America/New_York';
 
 const expiryDate = computed(() => (expiry.value ? new Date(expiry.value) : null));
 /**

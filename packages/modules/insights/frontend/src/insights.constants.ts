@@ -61,9 +61,6 @@ export const GRANULARITY_DATE_FORMAT_MASK = {
 		const endDate = new Date(startDate);
 		endDate.setDate(startDate.getDate() + 7);
 
-		const spansTwoMonths = startDate.getMonth() !== endDate.getMonth();
-		const endDateFormat = spansTwoMonths ? 'mmm d' : 'd';
-
-		return [dateformat(startDate, 'mmm d'), dateformat(endDate, endDateFormat)].join('-');
+		return [dateformat(startDate, 'mmm d'), dateformat(endDate, 'mmm d')].join(' - ');
 	},
 };

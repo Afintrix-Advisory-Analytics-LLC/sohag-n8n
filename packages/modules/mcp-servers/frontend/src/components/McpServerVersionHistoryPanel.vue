@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { formatDateTime } from '@n8n/composables/easternDate';
 import {
 	MCP_SERVER_VERSION_DESCRIPTION_MAX_LENGTH,
 	MCP_SERVER_VERSION_NAME_MAX_LENGTH,
@@ -46,11 +47,7 @@ const tabs = computed(() => [
 	{ value: 'versions' as const, label: i18n.baseText('mcpServers.history.versions') },
 	{ value: 'timeline' as const, label: i18n.baseText('mcpServers.history.timeline') },
 ]);
-const dateFormat = new Intl.DateTimeFormat(undefined, {
-	dateStyle: 'medium',
-	timeStyle: 'short',
-	hour12: false,
-});
+const dateFormat = { format: formatDateTime };
 type Entry = McpServerVersionResponse | McpServerPublishEventResponse;
 const items = ref<Entry[]>([]);
 const loading = ref(false);

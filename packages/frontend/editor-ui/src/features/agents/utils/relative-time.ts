@@ -1,3 +1,4 @@
+import { formatDate, formatTime } from '@n8n/composables/easternDate';
 import { convertToDisplayDate } from '@/app/utils/formatters/dateFormatter';
 import { useI18n, type I18nClass } from '@n8n/i18n';
 
@@ -48,8 +49,7 @@ export function formatRelativeTimestamp(
 	if (isSameLocalDay(past, now)) return i18n.hoursAgo(Math.floor(diff / HOUR));
 	if (isYesterdayLocal(past, now)) return i18n.yesterday;
 
-	// Use the user's locale so dates render the way they expect (Oct 3 vs 3 Oct).
-	return past.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+	return formatDate(past);
 }
 
 export function isSameLocalDay(a: Date, b: Date): boolean {
@@ -77,9 +77,7 @@ interface ChatDividerI18n {
  *
  *   - same local day      → "Today at {time}"
  *   - previous local day  → "Yesterday at {time}"
- *   - older                → "{weekday}, {month} {day} at {time}"
- *
- * Time and date formatting are left to the viewer's locale (12h/24h, date order).
+ *   - older                → "{date} at {time}"
  */
 export function formatChatDividerTimestamp(
 	date: Date | string | number,
@@ -87,16 +85,12 @@ export function formatChatDividerTimestamp(
 	now: Date = new Date(),
 ): string {
 	const past = new Date(date);
-	const time = past.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
+	const time = formatTime(past);
 
 	if (isSameLocalDay(past, now)) return i18n.today(time);
 	if (isYesterdayLocal(past, now)) return i18n.yesterday(time);
 
-	const dateLabel = past.toLocaleDateString(undefined, {
-		weekday: 'short',
-		month: 'short',
-		day: 'numeric',
-	});
+	const dateLabel = formatDate(past);
 	return i18n.date(dateLabel, time);
 }
 

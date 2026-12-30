@@ -1,3 +1,4 @@
+import { formatDate, formatTime } from '@n8n/composables/easternDate';
 import { defineStore, getActivePinia } from 'pinia';
 import { STORES } from '@n8n/stores';
 import {
@@ -381,8 +382,8 @@ export function useExecutionDataStore(id: ExecutionDataId) {
 			}
 			return i18n.baseText('node.nodeIsWaitingTill', {
 				interpolate: {
-					date: waitDate.toLocaleDateString(),
-					time: waitDate.toLocaleTimeString(),
+					date: formatDate(waitDate),
+					time: formatTime(waitDate),
 				},
 			});
 		}

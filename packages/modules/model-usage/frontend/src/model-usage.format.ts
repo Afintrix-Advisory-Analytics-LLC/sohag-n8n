@@ -11,12 +11,6 @@ const smallUsdFormat = new Intl.NumberFormat(undefined, {
 	maximumFractionDigits: 4,
 });
 const usdFormat = new Intl.NumberFormat(undefined, { style: 'currency', currency: 'USD' });
-// A 24-hour time with a leading zero, such as `04:19`, for a technical audience.
-const dateTimeFormat = new Intl.DateTimeFormat(undefined, {
-	dateStyle: 'medium',
-	timeStyle: 'short',
-	hourCycle: 'h23',
-});
 
 export function formatCount(value: number): string {
 	return countFormat.format(value);
@@ -32,9 +26,9 @@ export function formatUsd(value: number): string {
 	return (Math.abs(value) < 1 ? smallUsdFormat : usdFormat).format(value);
 }
 
-/** A time of a call, in the time zone of the browser. */
+/** A time of a call, in Eastern time. */
 export function formatDateTime(isoDate: string): string {
-	return dateTimeFormat.format(new Date(isoDate));
+	return formatEasternDateTime(isoDate);
 }
 
 /** A duration in seconds, such as `1.5 s`. */
@@ -42,13 +36,8 @@ export function formatSeconds(milliseconds: number): string {
 	return `${countFormat.format(Math.round(milliseconds / 100) / 10)} s`;
 }
 
-const utcDayFormat = new Intl.DateTimeFormat(undefined, {
-	month: 'short',
-	day: 'numeric',
-	timeZone: 'UTC',
-});
-
 /** A UTC day, `YYYY-MM-DD`, as the server groups the calls. */
 export function formatUtcDay(isoDay: string): string {
-	return utcDayFormat.format(new Date(`${isoDay}T00:00:00Z`));
-}
+	return formatDay(isoDay);
+}import { formatDateTime as formatEasternDateTime, formatDay } from '@n8n/composables/easternDate';
+

@@ -7,6 +7,8 @@ import { shellAliases } from '@n8n/frontend-vite-config';
 
 export const appAliases = (editorUiDir: string): Alias[] => [
 	{ find: '@', replacement: resolve(editorUiDir, 'src') },
+	// Every date is Eastern time, written as MM/DD/YY and 6:30pm.
+	{ find: /^dateformat$/, replacement: resolve(editorUiDir, 'src/afintrix/dateformat.ts') },
 	// The native evaluator runs in the browser unchanged. This must precede the stub below,
 	// which matches the sub-path too.
 	{

@@ -11,6 +11,7 @@ import { processDynamicTabs } from '@/app/utils/modules/tabUtils';
 
 import { N8nPreviewBadge, N8nTabs } from '@n8n/design-system';
 import { useProjectsStore } from '../projects.store';
+import { useSettingsStore } from '@n8n/stores/settings.store';
 import { ProjectTypes } from '../projects.types';
 import { useTelemetry } from '@n8n/composables/useTelemetry';
 type Props = {
@@ -28,6 +29,7 @@ const props = withDefaults(defineProps<Props>(), {
 });
 
 const locale = useI18n();
+const settingsStore = useSettingsStore();
 const route = useRoute();
 const projectStore = useProjectsStore();
 const telemetry = useTelemetry();
@@ -117,7 +119,10 @@ const options = computed<Array<TabOptions<string>>>(() => {
 
 	// Optimistic while currentProject loads — hiding the tab until the fetch
 	// resolves would shift the tab strip on every overview → project navigation
-	if (props.pageType === 'overview' || (props.pageType === 'project' && !isPublicProject.value)) {
+	if (
+		settingsStore.isEnterpriseFeatureEnabled.variables &&
+		(props.pageType === 'overview' || (props.pageType === 'project' && !isPublicProject.value))
+	) {
 		tabs.push(createTab('mainSidebar.variables', 'variables', routes));
 	}
 

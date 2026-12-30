@@ -2,18 +2,14 @@
 import { onMounted, ref } from 'vue';
 import { useRouter } from 'vue-router';
 
-import { N8nButton, N8nLogo, N8nText } from '@n8n/design-system';
+import AuthFrame from '@/afintrix/AuthFrame.vue';
 import { useI18n } from '@n8n/i18n';
 import { useToast } from '@n8n/composables/useToast';
-import { useSettingsStore } from '@n8n/stores/settings.store';
 import { useUsersStore } from '@n8n/stores/users.store';
 
 import { VIEWS } from '@n8n/frontend-constants/views';
 
 const usersStore = useUsersStore();
-const {
-	settings: { releaseChannel },
-} = useSettingsStore();
 
 const locale = useI18n();
 const toast = useToast();
@@ -78,44 +74,23 @@ onMounted(async () => {
 </script>
 
 <template>
-	<div :class="$style.container">
-		<N8nLogo size="large" :release-channel="releaseChannel" />
-		<div v-if="ready" :class="$style.card" data-test-id="confirm-email-change">
-			<N8nText step="xl">{{ locale.baseText('auth.confirmEmailChange.title') }}</N8nText>
-			<N8nText color="text-base">
-				{{ locale.baseText('auth.confirmEmailChange.message', { interpolate: { newEmail } }) }}
-			</N8nText>
-			<N8nButton
-				:label="locale.baseText('auth.confirmEmailChange.button')"
-				:loading="loading"
-				size="large"
-				data-test-id="confirm-email-change-button"
-				@click="onConfirm"
-			/>
-		</div>
-	</div>
+	<AuthFrame
+		:title="locale.baseText('auth.confirmEmailChange.title')"
+		:lead="
+			ready
+				? locale.baseText('auth.confirmEmailChange.message', { interpolate: { newEmail } })
+				: ''
+		"
+	>
+		<button
+			v-if="ready"
+			type="button"
+			class="afx-a-btn"
+			:disabled="loading"
+			data-test-id="confirm-email-change-button"
+			@click="onConfirm"
+		>
+			{{ locale.baseText('auth.confirmEmailChange.button') }}
+		</button>
+	</AuthFrame>
 </template>
-
-<style lang="scss" module>
-.container {
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	padding-top: var(--spacing--2xl);
-}
-
-.card {
-	margin-top: var(--spacing--xl);
-	width: 352px;
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	gap: var(--spacing--md);
-	padding: var(--spacing--xl);
-	text-align: center;
-	background-color: var(--color--background--light-3);
-	border: var(--border);
-	border-radius: var(--radius--lg);
-	box-shadow: var(--shadow--xs);
-}
-</style>

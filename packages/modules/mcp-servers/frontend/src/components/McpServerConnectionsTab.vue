@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { formatDate } from '@n8n/composables/easternDate';
 import type {
 	McpServerConnectionsResponse,
 	McpServerPerson,
@@ -134,19 +135,6 @@ const headers = computed(() => {
 	}
 	return columns;
 });
-
-const dateFormat = new Intl.DateTimeFormat(undefined, { day: 'numeric', month: 'long' });
-const dateWithYearFormat = new Intl.DateTimeFormat(undefined, {
-	day: 'numeric',
-	month: 'long',
-	year: 'numeric',
-});
-
-function formatDate(value: string) {
-	const date = new Date(value);
-	const format = date.getFullYear() === new Date().getFullYear() ? dateFormat : dateWithYearFormat;
-	return format.format(date);
-}
 
 const savingAccess = ref(false);
 

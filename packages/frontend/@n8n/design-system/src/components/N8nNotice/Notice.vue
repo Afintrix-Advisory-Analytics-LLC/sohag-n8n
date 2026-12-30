@@ -93,7 +93,8 @@ const onClick = (event: MouseEvent) => {
 	margin: var(--notice--margin, var(--spacing--sm) 0);
 	padding: var(--spacing--2xs);
 	background-color: var(--notice--color--background);
-	border: 1px solid var(--notice--color--border-color);
+	border: 0 solid var(--notice--color--border-color);
+	border-left-width: 3px;
 	border-radius: var(--radius--xs);
 	line-height: var(--line-height--sm);
 
@@ -112,39 +113,27 @@ const onClick = (event: MouseEvent) => {
 }
 
 .warning {
-	--notice--color--border-color: var(--color--yellow-500);
-	--notice--color--background: light-dark(
-		var(--color--yellow-50),
-		color-mix(in srgb, var(--color--yellow-500), transparent 80%)
-	);
-	--notice--color--text: light-dark(var(--color--yellow-950), var(--text-color));
+	--notice--color--border-color: var(--ax-warn);
+	--notice--color--background: var(--ax-warn-tint);
+	--notice--color--text: var(--text-color);
 }
 
 .danger {
-	--notice--color--border-color: var(--color--red-500);
-	--notice--color--background: light-dark(
-		var(--color--red-50),
-		color-mix(in srgb, var(--color--red-500), transparent 80%)
-	);
-	--notice--color--text: light-dark(var(--color--red-950), var(--text-color));
+	--notice--color--border-color: var(--ax-bad);
+	--notice--color--background: var(--ax-bad-tint);
+	--notice--color--text: var(--text-color);
 }
 
 .success {
-	--notice--color--border-color: var(--color--green-500);
-	--notice--color--background: light-dark(
-		var(--color--green-50),
-		color-mix(in srgb, var(--color--green-500), transparent 80%)
-	);
-	--notice--color--text: light-dark(var(--color--green-950), var(--text-color));
+	--notice--color--border-color: var(--ax-ok);
+	--notice--color--background: var(--ax-ok-tint);
+	--notice--color--text: var(--text-color);
 }
 
 .info {
-	--notice--color--border-color: var(--color--blue-500);
-	--notice--color--background: light-dark(
-		var(--color--blue-50),
-		color-mix(in srgb, var(--color--blue-500), transparent 80%)
-	);
-	--notice--color--text: light-dark(var(--color--blue-950), var(--text-color));
+	--notice--color--border-color: var(--ax-info);
+	--notice--color--background: var(--ax-info-tint);
+	--notice--color--text: var(--text-color);
 }
 
 .expanded {

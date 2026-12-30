@@ -42,7 +42,7 @@ const EXPIRATION_OPTIONS = {
 	NO_EXPIRATION: 0,
 };
 
-const API_KEY_DATE_FORMAT = 'ccc, MMM d yyyy';
+const API_KEY_DATE_FORMAT = 'MM/dd/yy';
 
 const i18n = useI18n();
 const telemetry = useTelemetry();

@@ -11,6 +11,7 @@ import '@/features/ai/assistant/aiBuilderDiff.scss';
 import '@/app/dev/i18nHmr';
 
 import App from '@/app/App.vue';
+import { keepInsideAfintrix } from '@/afintrix/outsideLinks';
 import router from '@/app/router';
 
 import { IconBodyLoaderKey } from '@n8n/design-system';
@@ -36,6 +37,7 @@ import { installRenderTracker } from '@/app/dev/render-tracker';
 
 import type { VueScanOptions } from 'z-vue-scan';
 
+keepInsideAfintrix();
 registerVitePreloadErrorHandler();
 
 const pinia = createPinia();

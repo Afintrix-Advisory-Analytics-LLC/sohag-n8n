@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { formatDateTime as formatEasternDateTime } from '@n8n/composables/easternDate';
 import { ASSISTANT_USAGE_USERS_SORT_OPTIONS, type AssistantUsageUser } from '@n8n/api-types';
 import { N8nText, N8nUserInfo } from '@n8n/design-system';
 import type { TableHeader } from '@n8n/design-system/legacy';
@@ -20,25 +21,9 @@ defineProps<{
 const i18n = useI18n();
 const rootStore = useRootStore();
 
-const timeOfDay: Intl.DateTimeFormatOptions = { hour: '2-digit', minute: '2-digit' };
-const thisYearFormat = new Intl.DateTimeFormat(undefined, {
-	day: 'numeric',
-	month: 'short',
-	...timeOfDay,
-});
-const otherYearFormat = new Intl.DateTimeFormat(undefined, {
-	day: 'numeric',
-	month: 'short',
-	year: 'numeric',
-	...timeOfDay,
-});
-
-/** Shows the year only when it is not the current year, so the date fits its column. */
 function formatDateTime(iso: string | null): string {
 	if (!iso) return '—';
-	const date = new Date(iso);
-	const format = date.getFullYear() === new Date().getFullYear() ? thisYearFormat : otherYearFormat;
-	return format.format(date);
+	return formatEasternDateTime(iso);
 }
 
 function userLabel(user: AssistantUsageUser): string {

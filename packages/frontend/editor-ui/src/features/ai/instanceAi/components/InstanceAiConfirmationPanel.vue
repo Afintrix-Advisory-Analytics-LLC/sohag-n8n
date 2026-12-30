@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import { formatTime } from '@n8n/composables/easternDate';
 import {
 	N8nApprovalCard,
 	N8nButton,
@@ -344,7 +345,7 @@ const removePushListener = usePushConnectionStore().addEventListener((event) => 
 onBeforeUnmount(removePushListener);
 
 function formatDeadline(iso: string): string {
-	return new Date(iso).toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
+	return formatTime(iso);
 }
 
 // The setup cards emit the user's answer, and the panel sends it through the thread.

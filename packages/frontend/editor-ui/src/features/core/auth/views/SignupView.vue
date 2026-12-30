@@ -59,13 +59,6 @@ const FORM_CONFIG: IFormBoxConfig = {
 				capitalize: true,
 			},
 		},
-		{
-			name: 'agree',
-			properties: {
-				label: i18n.baseText('auth.agreement.label'),
-				type: 'checkbox',
-			},
-		},
 	],
 };
 
@@ -123,12 +116,6 @@ async function onSubmit(values: { [key: string]: string | boolean }) {
 			lastName: string;
 			password: string;
 		});
-
-		if (values.agree === true) {
-			try {
-				await usersStore.submitContactEmail(values.email.toString(), values.agree);
-			} catch {}
-		}
 
 		await router.push({ name: VIEWS.HOMEPAGE });
 	} catch (error) {

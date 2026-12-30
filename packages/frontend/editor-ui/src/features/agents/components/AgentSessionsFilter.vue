@@ -18,7 +18,7 @@ import {
 	type AgentSessionFilters,
 } from '../composables/useAgentThreadsApi';
 
-const DATE_TIME_MASK = 'YYYY-MM-DD HH:mm';
+const DATE_TIME_MASK = 'MM/DD/YY h:mma';
 
 const props = defineProps<{
 	modelValue: AgentSessionFilters;

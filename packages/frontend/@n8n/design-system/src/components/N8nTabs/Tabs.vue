@@ -504,6 +504,9 @@ function scroll(direction: 'left' | 'right') {
 	}
 
 	&[data-state='active'] {
+		background: var(--ax-surface);
+		border-bottom-left-radius: 0;
+		border-bottom-right-radius: 0;
 		color: var(--n8n-tabs--tab--color--active, var(--color--primary));
 	}
 

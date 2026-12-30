@@ -119,7 +119,7 @@ onUnmounted(() => {
 const ldapLoginLabel = computed(() => ssoStore.ldapLoginLabel);
 const isLdapLoginEnabled = computed(() => ssoStore.isLdapLoginEnabled);
 const emailLabel = computed(() => {
-	let label = locale.baseText('auth.email');
+	let label = 'Username';
 	if (isLdapLoginEnabled.value && ldapLoginLabel.value) {
 		label = ldapLoginLabel.value;
 	}
@@ -129,7 +129,7 @@ const emailLabel = computed(() => {
 const formConfig: IFormBoxConfig = reactive({
 	title: locale.baseText('auth.signin'),
 	buttonText: locale.baseText('auth.signin'),
-	redirectText: locale.baseText('forgotPassword'),
+	redirectText: 'Forgot password?',
 	redirectLink: '/forgot-password',
 	inputs: [
 		{
@@ -160,6 +160,14 @@ const formConfig: IFormBoxConfig = reactive({
 		},
 	],
 });
+
+const SIGN_IN_TEXTS = {
+	pageTitle: 'Login',
+	title: 'Welcome back.',
+	subtitle: 'Sign in to your Afintrix workspace.',
+	lead: 'Access your Workflow Automation and Systems Integration.',
+	notice: 'Authorized Afintrix users only.',
+};
 
 const onMFASubmitted = async (form: MfaCodeOrMfaRecoveryCode) => {
 	await login({
@@ -324,7 +332,7 @@ const cacheCredentials = (form: EmailOrLdapLoginIdAndPassword) => {
 <template>
 	<div>
 		<template v-if="!showMfaView">
-			<AuthView v-if="isSsoLogin" data-test-id="signin-form">
+			<AuthView v-if="isSsoLogin" v-bind="SIGN_IN_TEXTS" data-test-id="signin-form">
 				<SsoSigninCard
 					:form="formConfig"
 					:form-loading="loading"
@@ -337,6 +345,7 @@ const cacheCredentials = (form: EmailOrLdapLoginIdAndPassword) => {
 			</AuthView>
 			<AuthView
 				v-else
+				v-bind="SIGN_IN_TEXTS"
 				:form="formConfig"
 				:form-loading="loading"
 				data-test-id="signin-form"

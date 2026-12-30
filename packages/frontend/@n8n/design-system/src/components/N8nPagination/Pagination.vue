@@ -451,7 +451,7 @@ function handlePagerKeydown(event: KeyboardEvent) {
 	margin-inline-start: calc(var(--spacing--2xs) - var(--spacing--xs));
 	min-height: var(--jumper-height, var(--height--md));
 	border-radius: var(--jumper-radius, var(--radius--3xs));
-	background-color: light-dark(var(--color--neutral-white), var(--color--neutral-950));
+	background-color: var(--ax-field);
 	box-shadow: inset 0 0 0 1px var(--border-color);
 	font-size: var(--jumper-font-size, var(--font-size--sm));
 

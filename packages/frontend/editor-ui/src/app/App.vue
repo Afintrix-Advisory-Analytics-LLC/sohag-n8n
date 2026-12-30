@@ -26,7 +26,7 @@ import WorkflowErrorNudge from '@/features/ai/instanceAi/workflowErrorNudge/comp
 // Experiment cleanup (169_clarify_publishing)
 import ClarifyPublishingToastNudge from '@/experiments/clarifyPublishing/components/ClarifyPublishingToastNudge.vue';
 // EOF Experiment cleanup
-import { CODEMIRROR_TOOLTIP_CONTAINER_ELEMENT_ID, HIRING_BANNER } from '@/app/constants';
+import { CODEMIRROR_TOOLTIP_CONTAINER_ELEMENT_ID } from '@/app/constants';
 import { VIEWS } from '@n8n/frontend-constants/views';
 import { useNDVStore } from '@/features/ndv/shared/ndv.store';
 import { useSettingsStore } from '@n8n/stores/settings.store';
@@ -115,15 +115,8 @@ useTelemetryContext({
 
 onMounted(async () => {
 	setAppZIndexes();
-	logHiringBanner();
 	loading.value = false;
 });
-
-const logHiringBanner = () => {
-	if (settingsStore.isHiringBannerEnabled && !isDemoMode.value) {
-		console.log(HIRING_BANNER);
-	}
-};
 
 watch(route, (r) => {
 	hasContentFooter.value = r.matched.some(

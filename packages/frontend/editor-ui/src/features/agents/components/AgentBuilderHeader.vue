@@ -15,8 +15,6 @@ import {
 	N8nButton,
 	N8nDropdownMenu,
 	N8nIcon,
-	N8nHoverCard,
-	N8nText,
 	useDropdownSearch,
 } from '@n8n/design-system';
 import type { IconOrEmoji, PathItem } from '@n8n/design-system';
@@ -261,37 +259,6 @@ function onMenuSelect(id: string) {
 						: i18n.baseText('agents.builder.header.saved')
 				}}
 			</span>
-			<N8nHoverCard side="bottom" align="end">
-				<template #trigger>
-					<N8nButton
-						variant="ghost"
-						size="medium"
-						icon="circle-help"
-						icon-only
-						:aria-label="i18n.baseText('agents.builder.header.documentation')"
-						href="https://blog.n8n.io/introducing-n8n-agents/"
-						target="_blank"
-						data-testid="agent-documentation-help"
-					/>
-				</template>
-				<template #content>
-					<a
-						href="https://blog.n8n.io/introducing-n8n-agents/"
-						target="_blank"
-						rel="noopener noreferrer"
-						:class="$style.documentationLink"
-						data-testid="agent-documentation-link"
-					>
-						<N8nText step="sm" :class="$style.documentationTitle">
-							{{ i18n.baseText('agents.builder.header.documentation') }}
-							<N8nIcon icon="arrow-up-right" size="small" />
-						</N8nText>
-						<N8nText step="xs" color="text-base">{{
-							i18n.baseText('agents.builder.header.documentation.description')
-						}}</N8nText>
-					</a>
-				</template>
-			</N8nHoverCard>
 			<AgentSetupTasks
 				v-if="tasks && tasks.length > 0 && !agent?.isArchived"
 				:agent-id="agentId"
@@ -414,24 +381,5 @@ function onMenuSelect(id: string) {
 .destructiveItem,
 .destructiveItem * {
 	color: var(--text-color--danger) !important;
-}
-.documentationLink {
-	display: flex;
-	flex-direction: column;
-	gap: var(--spacing--4xs);
-	padding: var(--spacing--xs);
-	border-radius: var(--radius--xs);
-	color: var(--text-color);
-
-	&:hover,
-	&:focus-visible {
-		background-color: var(--background--hover);
-	}
-}
-
-.documentationTitle {
-	display: flex;
-	align-items: center;
-	gap: var(--spacing--4xs);
 }
 </style>

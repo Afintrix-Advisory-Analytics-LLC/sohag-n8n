@@ -48,7 +48,7 @@ const i18n = useI18n();
 
 function formatExpiration(expiresAt: number | null): string {
 	if (!expiresAt) return i18n.baseText('settings.api.expiration.never');
-	return DateTime.fromSeconds(expiresAt).toFormat('d LLL yyyy');
+	return DateTime.fromSeconds(expiresAt).toFormat('MM/dd/yy');
 }
 
 function formatLastUsed(iso: string | null): string {

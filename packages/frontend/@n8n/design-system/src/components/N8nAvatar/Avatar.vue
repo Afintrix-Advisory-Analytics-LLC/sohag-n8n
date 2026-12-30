@@ -62,6 +62,7 @@ const getSize = (size: AvatarSize): number => AVATAR_SIZES[size];
 
 	svg {
 		border-radius: 50%;
+		box-shadow: 0 0 0 2px var(--ax-gold);
 	}
 }
 

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { formatDateTime } from '@n8n/composables/easternDate';
 import type {
 	McpServerPerson,
 	McpServerResponse,
@@ -153,14 +154,9 @@ const headers = computed<Array<TableHeader<McpServerToolCallResponse>>>(() => [
 	},
 ]);
 
-const dateTimeFormat = new Intl.DateTimeFormat(undefined, {
-	dateStyle: 'medium',
-	timeStyle: 'medium',
-});
-
 function formatTimestamp(iso: string): string {
 	const parsed = new Date(iso);
-	return Number.isNaN(parsed.getTime()) ? iso : dateTimeFormat.format(parsed);
+	return Number.isNaN(parsed.getTime()) ? iso : formatDateTime(parsed);
 }
 
 function formatVersion(versionNumber: number | null): string {

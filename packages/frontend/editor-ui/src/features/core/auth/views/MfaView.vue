@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { IFormInputs, InputAutocompletePropType } from '@/Interface';
-import { N8nLogo } from '@n8n/design-system';
+import AuthFrame from '@/afintrix/AuthFrame.vue';
 import {
 	MFA_AUTHENTICATION_RECOVERY_CODE_INPUT_MAX_LENGTH,
 	MFA_AUTHENTICATION_CODE_INPUT_MAX_LENGTH,
@@ -10,9 +10,8 @@ import { mfaEventBus } from '../auth.eventBus';
 import { computed, onMounted, ref, watch } from 'vue';
 import { useI18n } from '@n8n/i18n';
 import { toRefs } from '@vueuse/core';
-import { useSettingsStore } from '@n8n/stores/settings.store';
 
-import { N8nButton, N8nCard, N8nFormInputs, N8nText } from '@n8n/design-system';
+import { N8nFormInputs } from '@n8n/design-system';
 // ---------------------------------------------------------------------------
 // #region Props
 // ---------------------------------------------------------------------------
@@ -195,10 +194,6 @@ watch(
 
 // #endregion
 
-const {
-	settings: { releaseChannel },
-} = useSettingsStore();
-
 // ---------------------------------------------------------------------------
 // #region Lifecycle hooks
 // ---------------------------------------------------------------------------
@@ -211,122 +206,58 @@ onMounted(() => {
 </script>
 
 <template>
-	<div :class="$style.container">
-		<N8nLogo size="large" :release-channel="releaseChannel" />
-		<N8nCard>
-			<div :class="$style.headerContainer">
-				<N8nText step="xl" color="text-dark">{{
-					showRecoveryCodeForm
-						? i18.baseText('mfa.recovery.modal.title')
-						: i18.baseText('mfa.code.modal.title')
-				}}</N8nText>
-			</div>
-			<div :class="[$style.formContainer, reportError ? $style.formError : '']">
-				<N8nFormInputs
-					ref="mfaFormRef"
-					data-test-id="mfa-login-form"
-					:inputs="formInputs"
-					:event-bus="formBus"
-					@input="onInput"
-					@submit="onSubmit"
-				/>
-				<div :class="$style.infoBox">
-					<N8nText
-						v-if="!showRecoveryCodeForm && !reportError"
-						size="small"
-						color="text-base"
-						:bold="false"
-						>{{ i18.baseText('mfa.code.input.info') }}
-						<a
-							data-test-id="mfa-enter-recovery-code-button"
-							:class="{ [$style.disabledLink]: verifying }"
-							@click="onRecoveryCodeClick"
-							>{{ i18.baseText('mfa.code.input.info.action') }}</a
-						></N8nText
-					>
-					<N8nText v-if="reportError" color="danger" size="small"
-						>{{ formError }}
-						<a
-							v-if="!showRecoveryCodeForm"
-							:class="[$style.recoveryCodeLink, { [$style.disabledLink]: verifying }]"
-							@click="onRecoveryCodeClick"
-						>
-							{{ i18.baseText('mfa.recovery.input.info.action') }}</a
-						>
-					</N8nText>
-				</div>
-			</div>
-			<div :class="$style.footer">
-				<N8nButton
-					variant="outline"
-					float="left"
-					:label="i18.baseText('mfa.button.back')"
-					size="large"
-					:disabled="verifying"
-					@click="onBackClick"
-				/>
-				<N8nButton
-					float="right"
-					:loading="verifying"
-					:label="
-						showRecoveryCodeForm
-							? i18.baseText('mfa.recovery.button.verify')
-							: i18.baseText('mfa.code.button.continue')
-					"
-					size="large"
-					:disabled="!hasAnyChanges"
-					@click="onSaveClick"
-				/>
-			</div>
-		</N8nCard>
-	</div>
+	<AuthFrame
+		:title="
+			showRecoveryCodeForm
+				? i18.baseText('mfa.recovery.modal.title')
+				: i18.baseText('mfa.code.modal.title')
+		"
+	>
+		<div class="afx-a-fields">
+			<N8nFormInputs
+				ref="mfaFormRef"
+				data-test-id="mfa-login-form"
+				:inputs="formInputs"
+				:event-bus="formBus"
+				@input="onInput"
+				@submit="onSubmit"
+			/>
+		</div>
+		<p v-if="reportError" class="afx-a-msg afx-a-msg--error">{{ formError }}</p>
+		<p v-if="!showRecoveryCodeForm" class="afx-a-row">
+			<button
+				type="button"
+				class="afx-a-link"
+				data-test-id="mfa-enter-recovery-code-button"
+				:disabled="verifying"
+				@click="onRecoveryCodeClick"
+			>
+				{{
+					i18.baseText(
+						reportError ? 'mfa.recovery.input.info.action' : 'mfa.code.input.info.action',
+					)
+				}}
+			</button>
+		</p>
+		<button
+			type="button"
+			class="afx-a-btn"
+			:disabled="verifying || !hasAnyChanges"
+			@click="onSaveClick"
+		>
+			{{
+				showRecoveryCodeForm
+					? i18.baseText('mfa.recovery.button.verify')
+					: i18.baseText('mfa.code.button.continue')
+			}}
+		</button>
+		<button
+			type="button"
+			class="afx-a-btn afx-a-btn--alt"
+			:disabled="verifying"
+			@click="onBackClick"
+		>
+			{{ i18.baseText('mfa.button.back') }}
+		</button>
+	</AuthFrame>
 </template>
-
-<style lang="scss" module>
-body {
-	background-color: var(--color--background--light-2);
-}
-
-.container {
-	display: flex;
-	align-items: center;
-	flex-direction: column;
-	padding-top: var(--spacing--2xl);
-
-	> * {
-		width: 352px;
-	}
-}
-
-.formContainer {
-	padding-bottom: var(--spacing--xl);
-}
-
-.footer {
-	display: flex;
-	justify-content: space-between;
-	gap: var(--spacing--2xs);
-}
-
-.headerContainer {
-	text-align: center;
-	margin-bottom: var(--spacing--xl);
-}
-
-.formError input {
-	border-color: var(--color--danger);
-}
-
-.recoveryCodeLink {
-	text-decoration: underline;
-}
-
-.disabledLink {
-	cursor: not-allowed;
-	opacity: 0.5;
-}
-
-.infoBox {
-	padding-top: var(--spacing--4xs);
-}
-</style>

@@ -1,8 +1,4 @@
 <script setup lang="ts">
-// Experiment cleanup (123_surface_mcp_to_claude_trial_users)
-import ClaudeEntryPoint from '@/experiments/surfaceMcpToClaudeTrialUsers/McpDiscoveryEntry.vue';
-// EOF Experiment cleanup
-
 import { computed, onBeforeUnmount, onMounted, ref, nextTick, watch } from 'vue';
 import { useI18n } from '@n8n/i18n';
 import { N8nScrollArea, N8nResizeWrapper, type IMenuItem } from '@n8n/design-system';
@@ -265,9 +261,6 @@ useKeybindings({
 				/>
 			</N8nScrollArea>
 		</div>
-		<!-- Experiment cleanup (123_surface_mcp_to_claude_trial_users) -->
-		<ClaudeEntryPoint placement="sidebar" :collapsed="isCollapsed" />
-		<!-- EOF Experiment cleanup -->
 		<BottomMenu :items="visibleMenuItems" :is-collapsed="isCollapsed" @select="handleSelect" />
 		<MainSidebarSourceControl :is-collapsed="isCollapsed" />
 		<MainSidebarAccountMenu :is-collapsed="isCollapsed" />

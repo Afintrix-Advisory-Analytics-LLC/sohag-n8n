@@ -1,19 +1,10 @@
-import { useTelemetry } from '@n8n/composables/useTelemetry';
-import { N8N_PRICING_PAGE_URL } from '@n8n/frontend-constants/urls';
+import { useToast } from '@n8n/composables/useToast';
 
 import { useCloudPlanStore } from '../cloudPlan.store';
 import { getDefaultUpgradeRedirectGuard } from '../registries/upgradeRedirectGuard';
 import { useSettingsStore } from '../settings.store';
 import type { CloudUpdateLinkSourceType, UTMCampaign } from '../types/pageRedirection';
 import { useUsersStore } from '../users.store';
-import { useVersionsStore } from '../versions.store';
-import { useAssistantTopUpEligibility } from './useAssistantTopUpEligibility';
-
-/** Sources whose "upgrade" CTA is really a top-up for eligible cloud accounts. */
-const ASSISTANT_UPGRADE_SOURCES = new Set<string>(['ai-builder-sidebar', 'instance-ai']);
-
-/** Cloud console path that carries the assistant top-up UI. */
-const ASSISTANT_TOP_UP_REDIRECT_PATH = '/manage/assistant';
 
 /**
  * Guard consulted before an upgrade redirect. Resolves `true` to proceed, `false`
@@ -36,10 +27,8 @@ export type UpgradeRedirectGuard = () => Promise<boolean>;
 export function useBasePageRedirectionHelper({ guard }: { guard?: UpgradeRedirectGuard } = {}) {
 	const usersStore = useUsersStore();
 	const cloudPlanStore = useCloudPlanStore();
-	const versionsStore = useVersionsStore();
-	const telemetry = useTelemetry();
+	const toast = useToast();
 	const settingsStore = useSettingsStore();
-	const { isEligible: isAssistantTopUpEligible } = useAssistantTopUpEligibility();
 
 	const canAutoLoginToCloudDashboard = () =>
 		usersStore.isInstanceOwner && settingsStore.isCloudDeployment;
@@ -90,7 +79,6 @@ export function useBasePageRedirectionHelper({ guard }: { guard?: UpgradeRedirec
 	 */
 	const goToVersions = async () => {
 		if (!canAutoLoginToCloudDashboard()) {
-			window.open(versionsStore.infoUrl, '_blank', 'noopener');
 			return;
 		}
 
@@ -101,66 +89,20 @@ export function useBasePageRedirectionHelper({ guard }: { guard?: UpgradeRedirec
 		await goToCloudDashboard({ redirectionPath: '/dashboard' });
 	};
 
-	/**
-	 * If the user is an instance owner in the cloud, it generates an auto-login link to the
-	 * Cloud console that redirects the user to the /account/change-plan page where they upgrade/downgrade the current plan.
-	 * Otherwise, it redirect them our website.
-	 */
-
+	/** Afintrix sells no plans: a function that is not part of the workspace says so. */
 	const goToUpgrade = async (
-		source: CloudUpdateLinkSourceType,
-		utm_campaign: UTMCampaign,
-		mode: 'open' | 'redirect' = 'open',
+		_source: CloudUpdateLinkSourceType,
+		_utm_campaign: UTMCampaign,
+		_mode: 'open' | 'redirect' = 'open',
 	) => {
 		const shouldProceed = await (guard ?? getDefaultUpgradeRedirectGuard())();
 		if (!shouldProceed) return;
 
-		const { usageLeft, trialDaysLeft, userIsTrialing } = cloudPlanStore;
-		const { executionsLeft, workflowsLeft } = usageLeft;
-		const deploymentType = settingsStore.deploymentType;
-
-		telemetry.track('User clicked upgrade CTA', {
-			source,
-			isTrial: userIsTrialing,
-			deploymentType,
-			trialDaysLeft,
-			executionsLeft,
-			workflowsLeft,
+		toast.showMessage({
+			type: 'info',
+			title: 'Not Available',
+			message: 'This function is not part of your Afintrix workspace.',
 		});
-
-		const upgradeLink = await generateUpgradeLink(source, utm_campaign);
-
-		if (mode === 'open') {
-			window.open(upgradeLink, '_blank');
-		} else {
-			location.href = upgradeLink;
-		}
-	};
-
-	const generateUpgradeLink = async (source: string, utm_campaign: string) => {
-		let upgradeLink = N8N_PRICING_PAGE_URL;
-
-		if (canAutoLoginToCloudDashboard()) {
-			const redirectionPath =
-				ASSISTANT_UPGRADE_SOURCES.has(source) && isAssistantTopUpEligible.value
-					? ASSISTANT_TOP_UP_REDIRECT_PATH
-					: '/account/change-plan';
-			upgradeLink = await cloudPlanStore.generateCloudDashboardAutoLoginLink({
-				redirectionPath,
-			});
-		}
-
-		const url = new URL(upgradeLink);
-
-		if (utm_campaign) {
-			url.searchParams.set('utm_campaign', utm_campaign);
-		}
-
-		if (source) {
-			url.searchParams.set('source', source);
-		}
-
-		return url.toString();
 	};
 
 	return {

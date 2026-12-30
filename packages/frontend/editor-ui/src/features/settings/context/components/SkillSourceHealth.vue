@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { formatDateTime } from '@n8n/composables/easternDate';
 import { computed } from 'vue';
 import type { SkillSourceListItem } from '@n8n/api-types';
 import { N8nBadge, N8nIcon, N8nTooltip } from '@n8n/design-system';
@@ -13,11 +14,7 @@ const lastCheck = computed(() =>
 	props.source.lastCheckedAt
 		? i18n.baseText('settings.context.skills.sources.health.lastChecked', {
 				interpolate: {
-					time: new Date(props.source.lastCheckedAt).toLocaleString(i18n.locale, {
-						dateStyle: 'medium',
-						timeStyle: 'short',
-						hour12: false,
-					}),
+					time: formatDateTime(props.source.lastCheckedAt),
 				},
 			})
 		: i18n.baseText('settings.context.skills.sources.health.neverChecked'),

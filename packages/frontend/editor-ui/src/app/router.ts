@@ -1,3 +1,4 @@
+import { isPageIncluded } from '@/afintrix/licensedPages';
 import type {
 	NavigationGuardNext,
 	RouteLocation,
@@ -1222,6 +1223,10 @@ router.beforeEach(async (to: RouteLocationNormalized, from, next) => {
 			}
 
 			return next({ name: VIEWS.SETUP });
+		}
+
+		if (!isPageIncluded(to.path, settingsStore.isEnterpriseFeatureEnabled)) {
+			return next({ name: VIEWS.HOMEPAGE });
 		}
 
 		/**

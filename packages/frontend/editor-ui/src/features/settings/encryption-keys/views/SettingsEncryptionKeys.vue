@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import { formatDate as formatEasternDate } from '@n8n/composables/easternDate';
 import { computed, onMounted, ref, shallowRef, watch } from 'vue';
 import { parseDate, type CalendarDate } from '@internationalized/date';
 import { useI18n } from '@n8n/i18n';
@@ -47,17 +48,11 @@ const sortOptions = computed<Array<{ value: EncryptionKeySortField; label: strin
 	{ value: 'status', label: i18n.baseText('settings.encryptionKeys.sortBy.status') },
 ]);
 
-const dateFormatter = new Intl.DateTimeFormat('en-GB', {
-	day: 'numeric',
-	month: 'short',
-	year: 'numeric',
-});
-
 const formatDate = (value: string | null) => {
 	if (!value) return '—';
 	const parsed = new Date(value);
 	if (Number.isNaN(parsed.getTime())) return '—';
-	return dateFormatter.format(parsed);
+	return formatEasternDate(parsed);
 };
 
 const headers = computed<Array<TableHeader<EncryptionKey>>>(() => [

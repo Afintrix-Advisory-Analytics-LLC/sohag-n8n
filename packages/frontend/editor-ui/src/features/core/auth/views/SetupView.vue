@@ -24,7 +24,7 @@ const router = useRouter();
 const passwordMinLength = settingsStore.userManagement.passwordMinLength ?? 8;
 const loading = ref(false);
 const formConfig: IFormBoxConfig = reactive({
-	title: locale.baseText('auth.setup.setupOwner'),
+	title: 'Set Up Administrator Account',
 	buttonText: locale.baseText('auth.setup.next'),
 	inputs: [
 		{
@@ -72,13 +72,6 @@ const formConfig: IFormBoxConfig = reactive({
 				capitalize: true,
 			},
 		},
-		{
-			name: 'agree',
-			properties: {
-				label: locale.baseText('auth.agreement.label'),
-				type: 'checkbox',
-			},
-		},
 	],
 });
 
@@ -89,12 +82,6 @@ const onSubmit = async (values: { [key: string]: string | boolean }) => {
 		await usersStore.createOwner(
 			values as { firstName: string; lastName: string; email: string; password: string },
 		);
-
-		if (values.agree === true) {
-			try {
-				await usersStore.submitContactEmail(values.email.toString(), values.agree);
-			} catch {}
-		}
 		if (forceRedirectedHere) {
 			// Route through root so the guard can land the new owner on Instance AI when enabled.
 			await router.push('/');
@@ -110,6 +97,8 @@ const onSubmit = async (values: { [key: string]: string | boolean }) => {
 
 <template>
 	<AuthView
+		subtitle="Create the administrator account for this Afintrix workspace."
+		notice="Authorized Afintrix users only."
 		:form="formConfig"
 		:form-loading="loading"
 		data-test-id="setup-form"

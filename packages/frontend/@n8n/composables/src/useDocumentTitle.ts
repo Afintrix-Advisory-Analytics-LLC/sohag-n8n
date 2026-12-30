@@ -1,7 +1,7 @@
 import { ref, type Ref } from 'vue';
 
-const DEFAULT_TITLE = 'n8n';
-const DEFAULT_TAGLINE = 'Workflow Automation';
+const DEFAULT_TITLE = 'Afintrix';
+const DEFAULT_TAGLINE = 'Workflow Automation and Systems Integration';
 
 export type WorkflowTitleStatus =
 	| 'EXECUTING'
@@ -14,8 +14,7 @@ export type WorkflowTitleStatus =
 export interface UseDocumentTitleOptions {
 	/**
 	 * The release channel (e.g., 'stable', 'beta', 'dev').
-	 * If not provided or 'stable', the title will be 'n8n'.
-	 * Otherwise, it will be 'n8n[CHANNEL]'.
+	 * The title is the same on every channel.
 	 */
 	releaseChannel?: string;
 	/**
@@ -26,11 +25,8 @@ export interface UseDocumentTitleOptions {
 }
 
 export function useDocumentTitle(options: UseDocumentTitleOptions = {}) {
-	const { releaseChannel, windowRef } = options;
-	const suffix =
-		!releaseChannel || releaseChannel === 'stable'
-			? DEFAULT_TITLE
-			: `${DEFAULT_TITLE}[${releaseChannel.toUpperCase()}]`;
+	const { windowRef } = options;
+	const suffix = DEFAULT_TITLE;
 
 	const currentState = ref<WorkflowTitleStatus | undefined>(undefined);
 
@@ -46,11 +42,12 @@ export function useDocumentTitle(options: UseDocumentTitleOptions = {}) {
 
 	const setDocumentTitle = (workflowName: string, status: WorkflowTitleStatus) => {
 		currentState.value = status;
-		let prefix = '⚠️';
+		let prefix = '[Error]';
 		if (status === 'EXECUTING') {
-			prefix = '🔄';
+			prefix = '[Running]';
 		} else if (status === 'IDLE') {
-			prefix = '▶️';
+			set(workflowName);
+			return;
 		} else if (status === 'AI_BUILDING') {
 			prefix = '[Building]';
 		} else if (status === 'AI_DONE') {

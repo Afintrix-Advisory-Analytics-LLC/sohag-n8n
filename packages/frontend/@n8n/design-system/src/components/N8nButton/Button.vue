@@ -163,14 +163,14 @@ const disabledActivationListeners = computed(() =>
 	width: fit-content;
 	display: grid;
 	align-items: center;
-	font-weight: var(--font-weight--medium);
+	font-weight: var(--font-weight--bold);
 	line-height: 1;
 	cursor: pointer;
 	text-decoration: none;
 
 	height: var(--button--height);
 	padding: var(--button--padding);
-	border-radius: var(--radius--full);
+	border-radius: var(--ax-r-btn);
 	font-size: var(--button--font-size);
 
 	--button--color--background: transparent;
@@ -232,78 +232,42 @@ const disabledActivationListeners = computed(() =>
 
 	&.small {
 		--button--height: var(--height--sm);
-		--button--padding: 0 var(--spacing--xs);
+		--button--padding: 0 12px;
 		--button--radius: var(--radius--xs);
 		--button--font-size: var(--font-size--xs);
 	}
 
 	&.medium {
 		--button--height: var(--height--md);
-		--button--padding: 0 var(--spacing--xs);
+		--button--padding: 0 18px;
 		--button--radius: var(--radius--xs);
-		--button--font-size: var(--font-size--sm);
+		--button--font-size: 13px;
 	}
 
 	&.large {
-		--button--height: var(--height--lg);
-		--button--padding: 0 var(--spacing--sm);
+		--button--height: 40px;
+		--button--padding: 0 18px;
 		--button--radius: var(--radius--sm);
-		--button--font-size: var(--font-size--sm);
+		--button--font-size: 13px;
 	}
 
 	&.xlarge {
 		--button--height: var(--height--xl);
-		--button--padding: 0 var(--spacing--sm);
+		--button--padding: 0 18px;
 		--button--radius: var(--radius--sm);
-		--button--font-size: var(--font-size--md);
+		--button--font-size: 13px;
 	}
 
-	&.solid {
-		--button--color--background: var(--color--primary);
-		--button--color--background-hover: color-mix(
-			in srgb,
-			var(--color--primary),
-			light-dark(var(--color--neutral-white), var(--color--neutral-black)) 10%
-		);
-		--button--color--background-active: color-mix(
-			in srgb,
-			var(--color--primary),
-			light-dark(var(--color--neutral-white), var(--color--neutral-black)) 12%
-		);
-		--button--color: var(--text-color--inverse);
-		--button--border-color: var(--color--primary);
-		--button--border-color--hover: color-mix(
-			in srgb,
-			var(--button--border-color),
-			light-dark(var(--color--neutral-white), var(--color--neutral-black)) 10%
-		);
-		--button--border-color--active: color-mix(
-			in srgb,
-			var(--button--border-color),
-			light-dark(var(--color--neutral-white), var(--color--neutral-black)) 12%
-		);
-		--button--border--shadow: 0 0 0 1px var(--button--border-color);
-		--button--border--shadow--hover: 0 0 0 1px var(--button--border-color--hover);
-		--button--border--shadow--active: 0 0 0 1px var(--button--border-color--active);
-	}
-
+	&.solid,
 	&.brand {
-		--button--color--background: var(--background--brand);
+		--button--color--background: var(--ax-fill);
 		--button--color--background-hover: var(--background--brand--hover);
 		--button--color--background-active: var(--background--brand--active);
-		--button--color: var(--color--neutral-black);
-		--button--shadow: var(--shadow--xs);
-		--button--shadow--hover: var(--shadow--xs);
-		--button--shadow--active: var(--shadow--xs);
-		--button--border-color: var(--background--brand);
-		--button--border-color--hover: var(--background--brand--hover);
-		--button--border-color--active: var(--background--brand--active);
-		--button--border--shadow: 0 0 0 1px var(--button--border-color);
-		--button--border--shadow--hover: 0 0 0 1px var(--button--border-color--hover);
-		--button--border--shadow--active: 0 0 0 1px var(--button--border-color--active);
+		--button--color: var(--ax-on-fill);
 	}
 
 	&.outline {
+		--button--color: var(--ax-heading);
 		--button--color--background: var(--background--surface);
 		--button--color--background-hover: color-mix(
 			in srgb,

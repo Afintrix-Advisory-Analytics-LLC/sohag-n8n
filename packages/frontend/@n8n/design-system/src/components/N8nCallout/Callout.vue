@@ -90,7 +90,8 @@ const getIconSize = computed<IconSize>(() => {
 	justify-content: space-between;
 	font-size: var(--font-size--2xs);
 	padding: var(--spacing--xs);
-	border: var(--border-width) var(--border-style);
+	border: 0 solid;
+	border-left-width: 3px;
 	align-items: center;
 	line-height: var(--line-height--xl);
 	border-color: var(--callout--border-color--info);
@@ -119,9 +120,7 @@ const getIconSize = computed<IconSize>(() => {
 }
 
 .onlyBottomBorder {
-	border-top: 0;
-	border-left: 0;
-	border-right: 0;
+	border-radius: 0;
 }
 
 .messageSection {

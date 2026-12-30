@@ -1,3 +1,4 @@
+import { formatDateTime } from '@n8n/composables/easternDate';
 import {
 	DATA_TABLE_TOOL_NAME_BY_ACTION,
 	getDataTableCallAction,
@@ -134,10 +135,7 @@ export function formatApprovalDetails(details: InstanceAiApprovalDetails): strin
 			const date = details.createdAt ? new Date(details.createdAt) : undefined;
 			const timestamp =
 				date && !Number.isNaN(date.getTime())
-					? new Intl.DateTimeFormat(i18n.locale, {
-							dateStyle: 'medium',
-							timeStyle: 'medium',
-						}).format(date)
+					? formatDateTime(date)
 					: t('instanceAi.approval.unknownDate');
 			return t('instanceAi.approval.restoreVersion', {
 				interpolate: { version: details.version, timestamp },

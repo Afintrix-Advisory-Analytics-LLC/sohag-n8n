@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import { formatDateTime, formatTime } from '@n8n/composables/easternDate';
 import type { IAiDataContent } from '@/Interface';
 import { useNodeTypesStore } from '@/app/stores/nodeTypes.store';
 import type { INodeTypeDescription, NodeConnectionType, NodeError } from 'n8n-workflow';
@@ -92,12 +93,12 @@ const outputError = computed(() => props.inputData.runData?.error as NodeError |
 					<li v-if="runMeta?.startTimeMs">
 						<N8nTooltip>
 							<template #content>
-								{{ new Date(runMeta?.startTimeMs).toLocaleString() }}
+								{{ formatDateTime(runMeta?.startTimeMs) }}
 							</template>
 							{{
 								i18n.baseText('runData.aiContentBlock.startedAt', {
 									interpolate: {
-										startTime: new Date(runMeta?.startTimeMs).toLocaleTimeString(),
+										startTime: formatTime(runMeta?.startTimeMs, true),
 									},
 								})
 							}}
