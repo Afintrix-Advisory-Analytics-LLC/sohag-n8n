@@ -51,6 +51,6 @@
 
 Use only release tags that are also on the `master` branch of n8n, because the license covers no other branch.
 
-1. `git fetch https://github.com/n8n-io/n8n.git tag n8n@<version>` and merge it into `master`.
+1. `git fetch https://github.com/n8n-io/n8n.git tag n8n@<version>` and merge it into `main`. The branch `master` stays the untouched original.
 2. Set the new version in `N8N_VERSION` (`Dockerfile`), `docker-compose.yml` and `NOTICE-AFINTRIX.md`.
 3. Build, then test on a copy of the database before the live installation.
